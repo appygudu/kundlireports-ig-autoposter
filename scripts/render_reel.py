@@ -246,7 +246,10 @@ def build_scene(s,shots):
             yy+=20
             for ln in sl: dd.text((W/2,yy),ln,font=fs,fill=IVORY+(235,),anchor='ma'); yy+=60
         labl=Image.alpha_composite(lab,shadowed(dr))
-        parts=[(tl,0.0,'pop'),(labl,0.3,'rise')]
+        y_end=yend+80+len(hl)*int(f2.size*1.05)+20+60*len(sl)
+        pn=Image.new('RGBA',(W,H),(0,0,0,0))
+        ImageDraw.Draw(pn).rounded_rectangle([90,400,990,y_end+30],radius=40,fill=(9,7,26,165),outline=GOLD2+(120,),width=2)
+        parts=[(pn,0.0,'fade'),(tl,0.0,'pop'),(labl,0.3,'rise')]
     elif k=='cta':
         em=emblem(170); lay=Image.new('RGBA',(W,H),(0,0,0,0))
         glow=Image.new('RGBA',(W,H),(0,0,0,0)); dg=ImageDraw.Draw(glow); dg.ellipse([W/2-170,450-170,W/2+170,450+170],fill=(226,190,120,90)); glow=glow.filter(ImageFilter.GaussianBlur(60))
