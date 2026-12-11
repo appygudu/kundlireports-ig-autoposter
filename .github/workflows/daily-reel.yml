@@ -23,8 +23,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  START_DATE: ${{ vars.START_DATE || '2026-12-15' }}   # first automated post date (IST)
-  START_DAY: ${{ vars.START_DAY || '4' }}               # Days 1-3 = flagship Reels posted 12-14 Dec 2026
+  START_DATE: ${{ vars.START_DATE || '2026-12-12' }}   # first automated post date (IST) = Day 1
+  START_DAY: ${{ vars.START_DAY || '1' }}               # Days 1-3 = pre-rendered flagship Reels (flagship-days-1-3 release), 12-14 Dec 2026
+  FLAGSHIP_TAG: flagship-days-1-3                      # permanent release; never deleted by this workflow
   LAST_DAY: '365'
 
 jobs:
@@ -62,13 +63,13 @@ jobs:
           echo "publish=$([ "$DRY" = "false" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
-        if: steps.mode.outputs.publish != ''
+        if: steps.mode.outputs.publish != '' && steps.day.outputs.source != 'flagship'
         with:
           python-version: '3.12'
           cache: pip
 
       - name: Install ffmpeg + Python deps
-        if: steps.mode.outputs.publish != ''
+        if: steps.mode.outputs.publish != '' && steps.day.outputs.source != 'flagship'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 > /dev/null
           pip install -q -r requirements.txt
@@ -76,10 +77,25 @@ jobs:
           python3 scripts/validate_data.py
 
       - name: Render Reel
-        if: steps.mode.outputs.publish != ''
+        if: steps.mode.outputs.publish != '' && steps.day.outputs.source != 'flagship'
         env:
           X264_PRESET: medium
         run: python3 scripts/render_reel.py --day ${{ steps.day.outputs.day }} --out out/${{ steps.day.outputs.slug }}
+
+      - name: Fetch pre-rendered flagship Reel (Days 1-3) from the permanent release
+        if: steps.mode.outputs.publish != '' && steps.day.outputs.source == 'flagship'
+        run: |
+          SLUG="${{ steps.day.outputs.slug }}"
+          BASE="https://github.com/${{ github.repository }}/releases/download/${FLAGSHIP_TAG}"
+          mkdir -p "out/$SLUG"
+          curl -fsSL --retry 5 --retry-delay 5 -o "out/$SLUG/reel.mp4"    "$BASE/$SLUG-reel.mp4"
+          curl -fsSL --retry 5 --retry-delay 5 -o "out/$SLUG/cover.jpg"   "$BASE/$SLUG-cover.jpg"
+          curl -fsSL --retry 5 --retry-delay 5 -o "out/$SLUG/caption.txt" "$BASE/$SLUG-caption.txt"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of compact "out/$SLUG/reel.mp4"
+          python3 -c "import sys; s=open(sys.argv[1],encoding='utf-8').read().strip(); assert s, 'empty caption'; print('caption chars:', len(s), 'hashtags:', s.count('#'))" "out/$SLUG/caption.txt"
+          python3 -c "import json,sys; json.dump(dict(day=int(sys.argv[1]), source='flagship', release='${FLAGSHIP_TAG}', video_url=sys.argv[2]), open(sys.argv[3],'w'), indent=1)" \
+            "${{ steps.day.outputs.day }}" "$BASE/$SLUG-reel.mp4" "out/$SLUG/info.json"
+          ls -la "out/$SLUG"
 
       - name: Keep render as artifact (7 days)
         if: steps.mode.outputs.publish != ''
@@ -93,9 +109,19 @@ jobs:
             out/${{ steps.day.outputs.slug }}/info.json
           retention-days: 7
 
+      - name: Use pre-rendered flagship URLs (Days 1-3, permanent release, never deleted)
+        id: flag
+        if: steps.mode.outputs.publish == 'true' && steps.day.outputs.source == 'flagship'
+        run: |
+          SLUG="${{ steps.day.outputs.slug }}"
+          BASE="https://github.com/${{ github.repository }}/releases/download/${FLAGSHIP_TAG}"
+          echo "video=$BASE/$SLUG-reel.mp4" >> "$GITHUB_OUTPUT"
+          echo "cover=$BASE/$SLUG-cover.jpg" >> "$GITHUB_OUTPUT"
+          echo "Using flagship assets: $BASE/$SLUG-reel.mp4"
+
       - name: Upload temporary public video URL (GitHub Release asset)
         id: rel
-        if: steps.mode.outputs.publish == 'true'
+        if: steps.mode.outputs.publish == 'true' && steps.day.outputs.source != 'flagship'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -114,11 +140,14 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_API_BASE: ${{ secrets.IG_API_BASE }}
         run: |
-          python3 scripts/publish_ig.py --video-url "${{ steps.rel.outputs.video }}" --cover-url "${{ steps.rel.outputs.cover }}" \
+          VIDEO="${{ steps.rel.outputs.video || steps.flag.outputs.video }}"
+          COVER="${{ steps.rel.outputs.cover || steps.flag.outputs.cover }}"
+          [ -n "$VIDEO" ] || { echo "::error::no video URL"; exit 1; }
+          python3 scripts/publish_ig.py --video-url "$VIDEO" --cover-url "$COVER" \
             --caption-file out/${{ steps.day.outputs.slug }}/caption.txt
 
-      - name: Delete temporary release
-        if: always() && steps.rel.outputs.tag != ''
+      - name: Delete temporary release (never the permanent flagship release)
+        if: always() && steps.rel.outputs.tag != '' && !startsWith(steps.rel.outputs.tag, 'flagship-')
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release delete "${{ steps.rel.outputs.tag }}" --yes --cleanup-tag || true
@@ -129,7 +158,9 @@ jobs:
           mkdir -p posted
           python3 - <<'PY'
           import json, datetime
-          info = json.load(open('out/${{ steps.day.outputs.slug }}/info.json'))
+          import os
+          p = 'out/${{ steps.day.outputs.slug }}/info.json'
+          info = json.load(open(p)) if os.path.exists(p) else dict(day=int('${{ steps.day.outputs.day }}'), source='${{ steps.day.outputs.source }}', video_url='${{ steps.rel.outputs.video || steps.flag.outputs.video }}')
           info.update(media_id='${{ steps.pub.outputs.media_id }}', permalink='${{ steps.pub.outputs.permalink }}',
                       posted_at_utc=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
           json.dump(info, open('posted/${{ steps.day.outputs.slug }}.json', 'w'), indent=1)

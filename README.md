@@ -13,7 +13,7 @@ There are no paid APIs. Once the secrets below are set, it needs no person, bot 
 | | |
 |---|---|
 | Schedule | `30 13 * * *` UTC = 7:00 PM IST, daily |
-| Calendar | `data/reels_365.json` holds Days 1–365. Days 1–3 are the flagship Reels, posted manually on 12–14 Dec 2026. The automation starts with **Day 4 on 15 Dec 2026** and stops by itself after **Day 365**. |
+| Calendar | `data/reels_365.json` holds Days 1–365. The automation starts with **Day 1 on 12 Dec 2026**. Days 1–3 (12, 13 and 14 Dec 2026) are the pre-rendered flagship Reels, published straight from the permanent [`flagship-days-1-3` release](https://github.com/appygudu/kundlireports-ig-autoposter/releases/tag/flagship-days-1-3) without re-rendering. Days 4–365 are rendered and posted from **15 Dec 2026**, and the automation stops by itself after **Day 365** (11 Dec 2027). **Do not delete the `flagship-days-1-3` release.** |
 | Video | 1080×1920 at 30 fps, H.264 High (yuv420p, faststart), AAC 48 kHz stereo, normalised to −14 LUFS. 24–31 s long, with burned-in captions in the safe zones, a `kundlireports.com` watermark, an `AI-GENERATED` label and a custom 1080×1920 cover |
 | Voice | `en-US-AndrewNeural`, rate −8 %, pitch −3 Hz (calm male voice). It retries with backoff if the speech service fails briefly. |
 | Cost | ₹0. Actions minutes are free on a public repo, and each render takes about 2–4 minutes. |
@@ -30,21 +30,21 @@ Add these under **Settings → Secrets and variables → Actions → New reposit
 | `META_APP_ID`, `META_APP_SECRET` | optional | Only needed to refresh Facebook-Login user tokens. Page tokens and System User tokens don't expire. |
 
 Optional repository **Variables**:
-- `START_DATE` (default `2026-12-15`): the IST date that posts `START_DAY`.
-- `START_DAY` (default `4`).
+- `START_DATE` (default `2026-12-12`): the IST date that posts `START_DAY`.
+- `START_DAY` (default `1`).
 
 **Never commit tokens.** They live only in GitHub Secrets. The scripts never print them, and the refreshed token is masked in the logs.
 
 ## How a daily run works (`.github/workflows/daily-reel.yml`)
 1. `scripts/compute_day.py` works out today's day as `START_DAY + (today_IST − START_DATE)`. It skips the run before the start date and after Day 365.
 2. If `posted/day-XXX.json` already exists, the run does nothing. This prevents double posts.
-3. `scripts/render_reel.py --day N` renders `reel.mp4`, `cover.jpg`, `caption.txt` and `info.json`, which are kept as a run artifact for 7 days.
-4. The MP4 and cover are uploaded as a **temporary GitHub Release asset**, so Instagram can fetch them from a public HTTPS URL.
+3. **Days 4–365:** `scripts/render_reel.py --day N` renders `reel.mp4`, `cover.jpg`, `caption.txt` and `info.json`. **Days 1–3:** nothing is rendered; the pre-rendered `day-00N-reel.mp4`, `day-00N-cover.jpg` and `day-00N-caption.txt` are downloaded from the permanent `flagship-days-1-3` release. Either way the files are kept as a run artifact for 7 days.
+4. **Days 4–365:** the MP4 and cover are uploaded as a **temporary GitHub Release asset**, so Instagram can fetch them from a public HTTPS URL. **Days 1–3:** the permanent release URLs (`.../releases/download/flagship-days-1-3/day-00N-reel.mp4` and `day-00N-cover.jpg`) are used directly.
 5. `scripts/publish_ig.py` publishes the Reel:
    - It creates the Reels container (`media_type=REELS`, `video_url`, `cover_url`, `caption`, `share_to_feed=true`).
    - It polls `status_code` until the container is `FINISHED`, backing off while it is `IN_PROGRESS`.
    - It calls `media_publish` and prints the permalink.
-6. The temporary release and its tag are deleted, whether or not publishing succeeded.
+6. The temporary release and its tag are deleted, whether or not publishing succeeded. The permanent `flagship-days-1-3` release is never deleted.
 7. The permalink is committed to `posted/day-XXX.json`. This daily commit also keeps the repo "active", so GitHub never pauses the schedule.
 
 **Manual runs:** go to *Actions → Daily Reel → Run workflow*.
@@ -64,7 +64,7 @@ Each series is spread evenly across the year, so the feed keeps changing:
 
 | Series | Reels |
 |---|---|
-| Flagship Reels (Days 1-3, posted manually 12-14 Dec) | 3 |
+| Flagship Reels (Days 1-3, pre-rendered, posted 12-14 Dec) | 3 |
 | 27 Nakshatras | 27 |
 | Nakshatra birth dasha (27) | 27 |
 | Lagna profiles (12) | 12 |
