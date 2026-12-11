@@ -1,0 +1,139 @@
+name: Daily Reel
+
+on:
+  schedule:
+    - cron: '30 13 * * *'   # 13:30 UTC = 7:00 PM IST, every day
+  workflow_dispatch:
+    inputs:
+      day_number:
+        description: 'Reel day to render (1-365). Leave empty to use today''s scheduled day.'
+        required: false
+        default: ''
+      dry_run:
+        description: 'true = render only (download from the run artifacts); false = render AND publish to Instagram'
+        type: choice
+        options: ['true', 'false']
+        default: 'true'
+
+permissions:
+  contents: write   # temporary release asset + daily posted log
+
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
+env:
+  START_DATE: ${{ vars.START_DATE || '2026-12-15' }}   # first automated post date (IST)
+  START_DAY: ${{ vars.START_DAY || '4' }}               # Days 1-3 = flagship Reels posted 12-14 Dec 2026
+  LAST_DAY: '365'
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out today's Reel
+        id: day
+        env:
+          DAY_NUMBER: ${{ github.event.inputs.day_number }}
+        run: python3 scripts/compute_day.py
+
+      - name: Already posted?
+        id: posted
+        if: steps.day.outputs.skip != 'true'
+        run: |
+          if [ -f "posted/${{ steps.day.outputs.slug }}.json" ] && [ -z "${{ github.event.inputs.day_number }}" ]; then
+            echo "Day ${{ steps.day.outputs.day }} was already posted; nothing to do."; echo "done=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "done=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Decide mode
+        id: mode
+        if: steps.day.outputs.skip != 'true' && steps.posted.outputs.done != 'true'
+        env:
+          HAS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN != '' && secrets.IG_USER_ID != '' }}
+        run: |
+          DRY="${{ github.event.inputs.dry_run }}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then DRY=false; fi
+          if [ "$HAS_TOKEN" != "true" ]; then echo "::warning::IG_USER_ID / IG_ACCESS_TOKEN secrets missing; rendering only."; DRY=true; fi
+          echo "publish=$([ "$DRY" = "false" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.mode.outputs.publish != ''
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install ffmpeg + Python deps
+        if: steps.mode.outputs.publish != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 > /dev/null
+          python3 -c "from PIL import features; print('raqm:', features.check('raqm'))"
+          pip install -q -r requirements.txt
+          python3 scripts/validate_data.py
+
+      - name: Render Reel
+        if: steps.mode.outputs.publish != ''
+        env:
+          X264_PRESET: medium
+        run: python3 scripts/render_reel.py --day ${{ steps.day.outputs.day }} --out out/${{ steps.day.outputs.slug }}
+
+      - name: Keep render as artifact (7 days)
+        if: steps.mode.outputs.publish != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.day.outputs.slug }}
+          path: |
+            out/${{ steps.day.outputs.slug }}/reel.mp4
+            out/${{ steps.day.outputs.slug }}/cover.jpg
+            out/${{ steps.day.outputs.slug }}/caption.txt
+            out/${{ steps.day.outputs.slug }}/info.json
+          retention-days: 7
+
+      - name: Upload temporary public video URL (GitHub Release asset)
+        id: rel
+        if: steps.mode.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="tmp-${{ steps.day.outputs.slug }}-${{ github.run_id }}"
+          gh release create "$TAG" out/${{ steps.day.outputs.slug }}/reel.mp4 out/${{ steps.day.outputs.slug }}/cover.jpg \
+            --title "temp upload ${{ steps.day.outputs.slug }}" --notes "Temporary asset for Instagram upload; deleted automatically." --prerelease
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "video=https://github.com/${{ github.repository }}/releases/download/$TAG/reel.mp4" >> "$GITHUB_OUTPUT"
+          echo "cover=https://github.com/${{ github.repository }}/releases/download/$TAG/cover.jpg" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to Instagram
+        id: pub
+        if: steps.mode.outputs.publish == 'true'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_BASE: ${{ secrets.IG_API_BASE }}
+        run: |
+          python3 scripts/publish_ig.py --video-url "${{ steps.rel.outputs.video }}" --cover-url "${{ steps.rel.outputs.cover }}" \
+            --caption-file out/${{ steps.day.outputs.slug }}/caption.txt
+
+      - name: Delete temporary release
+        if: always() && steps.rel.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete "${{ steps.rel.outputs.tag }}" --yes --cleanup-tag || true
+
+      - name: Log the post (keeps the repo active so GitHub never pauses the schedule)
+        if: steps.pub.outcome == 'success'
+        run: |
+          mkdir -p posted
+          python3 - <<'PY'
+          import json, datetime
+          info = json.load(open('out/${{ steps.day.outputs.slug }}/info.json'))
+          info.update(media_id='${{ steps.pub.outputs.media_id }}', permalink='${{ steps.pub.outputs.permalink }}',
+                      posted_at_utc=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
+          json.dump(info, open('posted/${{ steps.day.outputs.slug }}.json', 'w'), indent=1)
+          PY
+          git config user.name "kundlireports-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posted/ && git commit -m "Posted ${{ steps.day.outputs.slug }}: ${{ steps.pub.outputs.permalink }}" && git pull --rebase -q && git push
