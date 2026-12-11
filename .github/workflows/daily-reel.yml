@@ -91,7 +91,8 @@ jobs:
           curl -fsSL --retry 5 --retry-delay 5 -o "out/$SLUG/reel.mp4"    "$BASE/$SLUG-reel.mp4"
           curl -fsSL --retry 5 --retry-delay 5 -o "out/$SLUG/cover.jpg"   "$BASE/$SLUG-cover.jpg"
           curl -fsSL --retry 5 --retry-delay 5 -o "out/$SLUG/caption.txt" "$BASE/$SLUG-caption.txt"
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of compact "out/$SLUG/reel.mp4"
+          # sanity check without ffprobe (ffmpeg is not installed on the flagship path)
+          python3 -c "import os,sys; v,c=sys.argv[1:3]; assert os.path.getsize(v) > 1000000, 'reel.mp4 too small'; assert open(v,'rb').read(12)[4:8] == b'ftyp', 'reel.mp4 is not an MP4'; assert os.path.getsize(c) > 10000 and open(c,'rb').read(2) == b'\xff\xd8', 'cover.jpg is not a JPEG'; print('reel.mp4 bytes:', os.path.getsize(v), '| cover.jpg bytes:', os.path.getsize(c))" "out/$SLUG/reel.mp4" "out/$SLUG/cover.jpg"
           python3 -c "import sys; s=open(sys.argv[1],encoding='utf-8').read().strip(); assert s, 'empty caption'; print('caption chars:', len(s), 'hashtags:', s.count('#'))" "out/$SLUG/caption.txt"
           python3 -c "import json,sys; json.dump(dict(day=int(sys.argv[1]), source='flagship', release='${FLAGSHIP_TAG}', video_url=sys.argv[2]), open(sys.argv[3],'w'), indent=1)" \
             "${{ steps.day.outputs.day }}" "$BASE/$SLUG-reel.mp4" "out/$SLUG/info.json"
