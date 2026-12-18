@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BATCH_NAME: hindi-vfx-dec19-28     # permanent public release holding day-XX-reel.mp4 / -cover.png / -caption.txt
+  BATCH_NAME: hindi-vfx-dec19-28     # permanent public release holding day-XX-reel.mp4 / -cover.jpg / -caption.txt
   START_DATE: '2026-12-19'           # Day 01 (IST)
   BATCH_DAYS: '10'                   # Day 10 = 2026-12-28. Outside 19-28 Dec: skip. Never falls back to render_reel.py.
 
@@ -75,21 +75,21 @@ jobs:
           SLUG="${{ steps.day.outputs.slug }}"
           mkdir -p "out/$SLUG"
           curl -fsSL --retry 5 --retry-delay 5 -o "out/$SLUG/reel.mp4"    "${{ steps.day.outputs.video_url }}"
-          curl -fsSL --retry 5 --retry-delay 5 -o "out/$SLUG/cover.png"   "${{ steps.day.outputs.cover_url }}"
+          curl -fsSL --retry 5 --retry-delay 5 -o "out/$SLUG/cover.jpg"   "${{ steps.day.outputs.cover_url }}"
           curl -fsSL --retry 5 --retry-delay 5 -o "out/$SLUG/caption.txt" "${{ steps.day.outputs.caption_url }}"
           python3 - "out/$SLUG" <<'PY'
           import os, sys
           d = sys.argv[1]
-          v, c, t = (os.path.join(d, n) for n in ('reel.mp4', 'cover.png', 'caption.txt'))
+          v, c, t = (os.path.join(d, n) for n in ('reel.mp4', 'cover.jpg', 'caption.txt'))
           for p in (v, c, t):
               assert os.path.getsize(p) > 0, f'{p} is empty'
           assert os.path.getsize(v) > 1000000, 'reel.mp4 too small'
           assert open(v, 'rb').read(12)[4:8] == b'ftyp', 'reel.mp4 is not an MP4'
-          assert open(c, 'rb').read(8) == b'\x89PNG\r\n\x1a\n', 'cover.png is not a PNG'
+          assert open(c, 'rb').read(3) == b'\xff\xd8\xff', 'cover.jpg is not a JPEG'
           s = open(t, encoding='utf-8').read().strip()
           assert s, 'empty caption'
           assert len(s) <= 2200 and s.count('#') <= 30, 'caption exceeds Instagram limits'
-          print('reel.mp4 bytes:', os.path.getsize(v), '| cover.png bytes:', os.path.getsize(c), '| caption chars:', len(s), '| hashtags:', s.count('#'))
+          print('reel.mp4 bytes:', os.path.getsize(v), '| cover.jpg bytes:', os.path.getsize(c), '| caption chars:', len(s), '| hashtags:', s.count('#'))
           PY
           ls -la "out/$SLUG"
 
@@ -100,7 +100,7 @@ jobs:
           name: ${{ steps.day.outputs.marker }}
           path: |
             out/${{ steps.day.outputs.slug }}/reel.mp4
-            out/${{ steps.day.outputs.slug }}/cover.png
+            out/${{ steps.day.outputs.slug }}/cover.jpg
             out/${{ steps.day.outputs.slug }}/caption.txt
           retention-days: 7
 

@@ -44,4 +44,4 @@ if out:
         f.write(f'day={day}\nday2={day2}\nskip={str(skip).lower()}\nslug=day-{day2}\n')
         f.write(f'marker={BATCH}-day-{day2}\nsource=hindi-batch\nbatch={BATCH}\n')
         if not skip:
-            f.write(f'video_url={base}/day-{day2}-reel.mp4\ncover_url={base}/day-{day2}-cover.png\ncaption_url={base}/day-{day2}-caption.txt\n')
+            f.write(f'video_url={base}/day-{day2}-reel.mp4\ncover_url={base}/day-{day2}-cover.jpg\ncaption_url={base}/day-{day2}-caption.txt\n')
