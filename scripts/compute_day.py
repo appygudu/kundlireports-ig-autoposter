@@ -1,27 +1,47 @@
 #!/usr/bin/env python3
-"""Work out which Reel day to post today (IST calendar date).
-Day = START_DAY + (today_IST - START_DATE). Defaults: START_DATE=2026-12-12, START_DAY=1, so
-2026-12-12 -> Day 1, 2026-12-13 -> Day 2, 2026-12-14 -> Day 3 (the pre-rendered flagship Reels,
-taken from the permanent 'flagship-days-1-3' GitHub Release), 2026-12-15 -> Day 4, ... through Day 365.
-Writes day=<n>, skip=<true|false>, slug=day-NNN and source=<flagship|render> to $GITHUB_OUTPUT.
-source=flagship means Days 1-3: no rendering, publish the pre-rendered release assets.
-Optional TODAY=YYYY-MM-DD overrides today's IST date (for local dry-run checks only)."""
+"""Work out which native-Hindi batch Reel to post today (IST calendar date).
+
+Batch: BATCH_NAME=hindi-vfx-dec19-28, START_DATE=2026-12-19, BATCH_DAYS=10
+  2026-12-19 -> Day 01, 2026-12-20 -> Day 02, ... 2026-12-28 -> Day 10.
+Outside the window (day < 1 or day > BATCH_DAYS) the job skips cleanly. There is NO fallback
+to the old render_reel.py / reels_365.json (en-US-AndrewNeural) generator.
+
+Idempotency marker: posted/<BATCH_NAME>-day-XX.json (never collides with old posted/day-00X.json).
+
+Day number inputs: DAY_OVERRIDE (preferred) or DAY_NUMBER (legacy alias), 1..BATCH_DAYS.
+TODAY=YYYY-MM-DD overrides today's IST date (local checks only).
+Writes to $GITHUB_OUTPUT: day, day2, skip, slug, marker, source, batch, video_url, cover_url, caption_url.
+"""
 import datetime as dt, os
+
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-FLAGSHIP_DAYS = (1, 2, 3)
-FLAGSHIP_TAG = 'flagship-days-1-3'
-start = dt.date.fromisoformat((os.environ.get('START_DATE') or '2026-12-12').strip())
-start_day = int((os.environ.get('START_DAY') or '1').strip())
-last = int((os.environ.get('LAST_DAY') or '365').strip())
-override = (os.environ.get('DAY_NUMBER') or '').strip()
+BATCH = (os.environ.get('BATCH_NAME') or 'hindi-vfx-dec19-28').strip()
+REPO = (os.environ.get('GITHUB_REPOSITORY') or 'appygudu/kundlireports-ig-autoposter').strip()
+start = dt.date.fromisoformat((os.environ.get('START_DATE') or '2026-12-19').strip())
+days = int((os.environ.get('BATCH_DAYS') or '10').strip())
+override = (os.environ.get('DAY_OVERRIDE') or '').strip() or (os.environ.get('DAY_NUMBER') or '').strip()
 today_override = (os.environ.get('TODAY') or '').strip()
 today = dt.date.fromisoformat(today_override) if today_override else dt.datetime.now(IST).date()
-day = int(override) if override else start_day + (today - start).days
-skip = not (1 <= day <= last) or (not override and day < start_day)
-reason = '' if not skip else ('before start date' if day < start_day else 'past last day (series complete)')
-source = 'flagship' if day in FLAGSHIP_DAYS else 'render'
-print(f'today(IST)={today} start={start} day={day} skip={skip} source={source} {reason}'.rstrip())
+
+if override:
+    try:
+        day = int(override)
+    except ValueError:
+        raise SystemExit(f'invalid day override: {override!r}')
+else:
+    day = 1 + (today - start).days
+
+skip = not (1 <= day <= days)
+if skip:
+    print('Outside scheduled native-Hindi batch window — skipping')
+print(f'today(IST)={today} batch={BATCH} start={start} days={days} day={day} override={override or "-"} skip={str(skip).lower()}')
+
+day2 = f'{day:02d}'
+base = f'https://github.com/{REPO}/releases/download/{BATCH}'
 out = os.environ.get('GITHUB_OUTPUT')
 if out:
     with open(out, 'a') as f:
-        f.write(f'day={day}\nskip={str(skip).lower()}\nslug=day-{day:03d}\nsource={source}\nflagship_tag={FLAGSHIP_TAG}\n')
+        f.write(f'day={day}\nday2={day2}\nskip={str(skip).lower()}\nslug=day-{day2}\n')
+        f.write(f'marker={BATCH}-day-{day2}\nsource=hindi-batch\nbatch={BATCH}\n')
+        if not skip:
+            f.write(f'video_url={base}/day-{day2}-reel.mp4\ncover_url={base}/day-{day2}-cover.png\ncaption_url={base}/day-{day2}-caption.txt\n')

@@ -48,7 +48,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--video-url', required=True)
     ap.add_argument('--caption-file', required=True)
-    ap.add_argument('--cover-url', default='')
+    ap.add_argument('--cover-url', default=os.environ.get('COVER_URL', '').strip(), help='optional cover image URL (or COVER_URL env var)')
     ap.add_argument('--no-feed', action='store_true', help='do not share the Reel to the main feed grid')
     ap.add_argument('--timeout', type=int, default=900, help='seconds to wait for Instagram to process the video')
     a = ap.parse_args()
