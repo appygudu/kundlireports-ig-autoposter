@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       day_override:
-        description: 'Batch day to use (1-10 = 19-28 Dec 2026). Leave empty to use today''s scheduled day.'
+        description: 'Day number (1-365; 1-10 = prerecorded 4D-VFX release, 11-365 = native Hindi renderer). Leave empty for today.'
         required: false
         default: ''
       day_number:
@@ -14,22 +14,22 @@ on:
         required: false
         default: ''
       dry_run:
-        description: 'true = download + verify only, print URLs and caption, never post; false = publish to Instagram'
+        description: 'true = render/download + verify only, never post; false = publish to Instagram'
         type: choice
         options: ['true', 'false']
         default: 'true'
 
 permissions:
-  contents: write   # daily posted log
+  contents: write   # temporary release asset + daily posted log
 
 concurrency:
   group: daily-reel
   cancel-in-progress: false
 
 env:
-  BATCH_NAME: hindi-vfx-dec19-28     # permanent public release holding day-XX-reel.mp4 / -cover.jpg / -caption.txt
-  START_DATE: '2026-12-19'           # Day 01 (IST)
-  BATCH_DAYS: '10'                   # Day 10 = 2026-12-28. Outside 19-28 Dec: skip. Never falls back to render_reel.py.
+  BATCH_NAME: hindi-vfx-dec19-28     # permanent public release holding Days 1-10 (19-28 Dec 2026)
+  START_DATE: '2026-12-19'           # Day 1 (IST) -> Day 365 = 2027-12-18
+  TOTAL_DAYS: '365'
 
 jobs:
   reel:
@@ -38,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Work out today's native-Hindi batch Reel
+      - name: Work out today's Hindi Vedic Astrology Reel
         id: day
         env:
           DAY_OVERRIDE: ${{ github.event.inputs.day_override }}
@@ -51,7 +51,7 @@ jobs:
         run: |
           MARKER="posted/${{ steps.day.outputs.marker }}.json"
           if [ -f "$MARKER" ]; then
-            echo "$MARKER exists; this batch day was already posted. Nothing to do."; echo "done=true" >> "$GITHUB_OUTPUT"
+            echo "$MARKER exists; this day was already posted. Nothing to do."; echo "done=true" >> "$GITHUB_OUTPUT"
           else
             echo "No marker $MARKER yet."; echo "done=false" >> "$GITHUB_OUTPUT"
           fi
@@ -69,8 +69,9 @@ jobs:
           echo "publish=$([ "$DRY" = "false" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           echo "Mode: $([ "$DRY" = "false" ] && echo LIVE || echo DRY-RUN)"
 
-      - name: Download native-Hindi Reel assets from release ${{ env.BATCH_NAME }}
-        if: steps.mode.outputs.publish != ''
+      # --- Path A: Days 1-10 (pre-rendered 4D-VFX Reels on permanent release hindi-vfx-dec19-28) ---
+      - name: Download pre-rendered 4D-VFX Reel assets (Days 1-10)
+        if: steps.mode.outputs.publish != '' && steps.day.outputs.source == 'prerecorded_release'
         run: |
           SLUG="${{ steps.day.outputs.slug }}"
           mkdir -p "out/$SLUG"
@@ -87,11 +88,30 @@ jobs:
           assert open(v, 'rb').read(12)[4:8] == b'ftyp', 'reel.mp4 is not an MP4'
           assert open(c, 'rb').read(3) == b'\xff\xd8\xff', 'cover.jpg is not a JPEG'
           s = open(t, encoding='utf-8').read().strip()
-          assert s, 'empty caption'
-          assert len(s) <= 2200 and s.count('#') <= 30, 'caption exceeds Instagram limits'
-          print('reel.mp4 bytes:', os.path.getsize(v), '| cover.jpg bytes:', os.path.getsize(c), '| caption chars:', len(s), '| hashtags:', s.count('#'))
+          assert s and len(s) <= 2200 and s.count('#') <= 30, 'caption invalid'
+          print('reel.mp4 bytes:', os.path.getsize(v), '| cover.jpg bytes:', os.path.getsize(c), '| caption chars:', len(s))
           PY
-          ls -la "out/$SLUG"
+
+      # --- Path B: Days 11-365 (Native Hindi Vedic Astrology Renderer with hi-IN-MadhurNeural) ---
+      - uses: actions/setup-python@v5
+        if: steps.mode.outputs.publish != '' && steps.day.outputs.source == 'render_hi'
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install ffmpeg + HarfBuzz/raqm + Python deps (Days 11-365)
+        if: steps.mode.outputs.publish != '' && steps.day.outputs.source == 'render_hi'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 > /dev/null
+          pip install -q -r requirements.txt
+          python3 -c "from PIL import features; assert features.check('raqm'), 'raqm missing'; print('raqm: OK')"
+          python3 scripts/validate_data_hi.py
+
+      - name: Render Native Hindi Reel (Days 11-365)
+        if: steps.mode.outputs.publish != '' && steps.day.outputs.source == 'render_hi'
+        env:
+          X264_PRESET: medium
+        run: python3 scripts/render_reel_hi.py --day ${{ steps.day.outputs.day }} --out out/${{ steps.day.outputs.slug }}
 
       - name: Keep assets as artifact (7 days)
         if: steps.mode.outputs.publish != ''
@@ -108,13 +128,26 @@ jobs:
         if: steps.mode.outputs.publish == 'false'
         run: |
           echo "DRY RUN — nothing will be posted to Instagram."
-          echo "batch day : ${{ steps.day.outputs.day2 }}  (marker posted/${{ steps.day.outputs.marker }}.json)"
-          echo "video_url : ${{ steps.day.outputs.video_url }}"
-          echo "cover_url : ${{ steps.day.outputs.cover_url }}"
-          echo "caption_url: ${{ steps.day.outputs.caption_url }}"
+          echo "day    : ${{ steps.day.outputs.day }} (source=${{ steps.day.outputs.source }}, marker=posted/${{ steps.day.outputs.marker }}.json)"
+          ls -la "out/${{ steps.day.outputs.slug }}"
           echo "----- caption preview -----"
           cat "out/${{ steps.day.outputs.slug }}/caption.txt"
           echo "---------------------------"
+
+      - name: Upload temporary public release asset (Days 11-365 live publish)
+        id: rel
+        if: steps.mode.outputs.publish == 'true' && steps.day.outputs.source == 'render_hi'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="tmp-${{ steps.day.outputs.slug }}-${{ github.run_id }}"
+          gh release create "$TAG" "out/${{ steps.day.outputs.slug }}/reel.mp4" "out/${{ steps.day.outputs.slug }}/cover.jpg" \
+            --title "temp upload ${{ steps.day.outputs.slug }}" \
+            --notes "Temporary asset for Instagram Graph API upload; deleted automatically." \
+            --prerelease
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "video=https://github.com/${{ github.repository }}/releases/download/$TAG/reel.mp4" >> "$GITHUB_OUTPUT"
+          echo "cover=https://github.com/${{ github.repository }}/releases/download/$TAG/cover.jpg" >> "$GITHUB_OUTPUT"
 
       - name: Publish to Instagram
         id: pub
@@ -124,18 +157,29 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_API_BASE: ${{ secrets.IG_API_BASE }}
         run: |
+          VIDEO="${{ steps.rel.outputs.video || steps.day.outputs.video_url }}"
+          COVER="${{ steps.rel.outputs.cover || steps.day.outputs.cover_url }}"
+          [ -n "$VIDEO" ] || { echo "::error::no video URL"; exit 1; }
           python3 scripts/publish_ig.py \
-            --video-url "${{ steps.day.outputs.video_url }}" \
-            --cover-url "${{ steps.day.outputs.cover_url }}" \
+            --video-url "$VIDEO" \
+            --cover-url "$COVER" \
             --caption-file "out/${{ steps.day.outputs.slug }}/caption.txt"
+
+      - name: Delete temporary release (never touches permanent hindi-vfx-dec19-28 release)
+        if: always() && steps.rel.outputs.tag != '' && startsWith(steps.rel.outputs.tag, 'tmp-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete "${{ steps.rel.outputs.tag }}" --yes --cleanup-tag || true
 
       - name: Log the post (idempotency marker)
         if: steps.pub.outcome == 'success'
         env:
           MARKER: ${{ steps.day.outputs.marker }}
-          DAY2: ${{ steps.day.outputs.day2 }}
-          VIDEO_URL: ${{ steps.day.outputs.video_url }}
-          COVER_URL: ${{ steps.day.outputs.cover_url }}
+          DAY: ${{ steps.day.outputs.day }}
+          SOURCE: ${{ steps.day.outputs.source }}
+          BATCH: ${{ steps.day.outputs.batch }}
+          VIDEO_URL: ${{ steps.rel.outputs.video || steps.day.outputs.video_url }}
+          COVER_URL: ${{ steps.rel.outputs.cover || steps.day.outputs.cover_url }}
           MEDIA_ID: ${{ steps.pub.outputs.media_id }}
           PERMALINK: ${{ steps.pub.outputs.permalink }}
         run: |
@@ -143,11 +187,17 @@ jobs:
           python3 - <<'PY'
           import json, datetime, os
           e = os.environ
-          info = dict(batch=e['BATCH_NAME'], day=int(e['DAY2']), source='hindi-batch', release=e['BATCH_NAME'],
-                      video_url=e['VIDEO_URL'], cover_url=e['COVER_URL'], media_id=e['MEDIA_ID'],
-                      permalink=e['PERMALINK'],
-                      posted_at_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
-          json.dump(info, open(f"posted/{e['MARKER']}.json", 'w'), indent=1, ensure_ascii=False)
+          info = dict(
+              day=int(e['DAY']),
+              source=e['SOURCE'],
+              batch=e['BATCH'] if e['SOURCE'] == 'prerecorded_release' else 'hindi-365',
+              video_url=e['VIDEO_URL'],
+              cover_url=e['COVER_URL'],
+              media_id=e['MEDIA_ID'],
+              permalink=e['PERMALINK'],
+              posted_at_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+          )
+          json.dump(info, open(f"posted/{e['MARKER']}.json", 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
           PY
           git config user.name "kundlireports-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
