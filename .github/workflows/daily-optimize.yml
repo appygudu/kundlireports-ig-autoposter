@@ -1,0 +1,70 @@
+name: Daily Optimize
+
+on:
+  schedule:
+    - cron: '30 12 * * *'   # 12:30 UTC = 6:00 PM IST = 8:30 PM SGT (1 hour before Daily Reel)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true = fetch live insights & run optimizer into temp dir without committing; false = commit & push analytics/'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write   # commit updated analytics/ files
+
+concurrency:
+  group: daily-optimize
+  cancel-in-progress: false
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collect live Instagram insights & run daily self-improving optimizer
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_API_BASE: ${{ secrets.IG_API_BASE }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Mode: DRY-RUN (live read-only insights fetch -> /tmp/opt-dryrun, no git commit)"
+            mkdir -p /tmp/opt-dryrun
+            python3 scripts/collect_insights.py --dry-run --out /tmp/opt-dryrun/insights_history.json
+            python3 scripts/optimize_pipeline.py --dry-run \
+              --insights /tmp/opt-dryrun/insights_history.json \
+              --state-out /tmp/opt-dryrun/performance_state.json \
+              --log-out /tmp/opt-dryrun/improvement_log.md
+            python3 scripts/validate_data_hi.py --state /tmp/opt-dryrun/performance_state.json
+            echo "----- dry-run improvement log preview -----"
+            cat /tmp/opt-dryrun/improvement_log.md
+            echo "-------------------------------------------"
+          else
+            echo "Mode: LIVE (collect insights, update bandit state, validate, commit analytics/)"
+            python3 scripts/collect_insights.py
+            python3 scripts/optimize_pipeline.py
+            python3 scripts/validate_data_hi.py
+          fi
+
+      - name: Commit & push analytics/ updates
+        if: github.event.inputs.dry_run != true && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "kundlireports-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analytics/
+          if git diff --cached --quiet; then
+            echo "No changes in analytics/; nothing to commit."
+          else
+            git commit -m "Daily Optimize ($(date -u +%Y-%m-%d)): update IG insights & adaptive Reel state"
+            git pull --rebase -q
+            git push
+          fi

@@ -25,6 +25,19 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from optimizer_presets import (
+    CAPTION_STYLES,
+    CTA_VARIANTS,
+    DEFAULT_ARMS,
+    HASHTAG_SETS,
+    HOOK_STYLES,
+    VISUAL_PRESETS,
+    assert_guardrails,
+    module_to_cluster,
+    normalize_tts_hi,
+    vis_lagna,
+)
 DATA_PATH = os.path.join(REPO, "data", "reels_365_hi.json")
 FONT_DIR = os.path.join(REPO, "assets", "fonts")
 
@@ -313,10 +326,13 @@ def make_vedic_mandala(theme_key: str, size=940):
     return img
 
 
-def make_hud_overlay(ep: dict):
+def _boost_rgb(rgb, factor: float):
+    return tuple(max(0, min(255, int(round(c * factor)))) for c in rgb)
+
+def make_hud_overlay(ep: dict, display_day: int = None, badge_text: str = "वैदिक ज्योतिष", accent_boost: float = 1.0):
     """Static luxury editorial HUD strictly inside 9:16 safe zones (x: 90..990, y: 260..1480)."""
     th = THEMES[ep["theme"]]
-    acc = th["accent"]
+    acc = _boost_rgb(th["accent"], accent_boost)
     soft = th["accent_soft"]
 
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -331,7 +347,7 @@ def make_hud_overlay(ep: dict):
     d.text((120, 276), "AI-generated", font=f_badge_en, fill=(235, 240, 255, 220))
 
     # Right pill: वैदिक ज्योतिष
-    day_label = f"वैदिक ज्योतिष • दिन {ep['day']}"
+    day_label = f"{badge_text} • दिन {display_day or ep['day']}"
     bb = d.textbbox((0, 0), day_label, font=f_badge_hi)
     rw = bb[2] - bb[0] + 46
     rx1 = 984 - rw
@@ -469,17 +485,6 @@ def make_cover_jpg(ep: dict, bg_rgb: Image.Image, mandala_rgba: Image.Image, out
     cover.convert("RGB").save(out_path, "JPEG", quality=92, progressive=False, subsampling=0)
 
 
-def normalize_tts_hi(text: str) -> str:
-    """TTS-only normalization: लग्न् / plain लग्न -> लग्<U+200C ZWNJ>न.
-
-    videoReview-verified Option D: hi-IN-MadhurNeural pronounces it as a smooth native
-    "Lagn" (never "Lagan"). On-screen titles/captions keep the standard clean लग्न.
-    """
-    s = text.replace("लग्न्", "लग्\u200cन")
-    s = re.sub(r"लग्न(?!\u200c)", "लग्\u200cन", s)
-    return s
-
-
 async def synth_tts(text: str, out_mp3: str):
     """Synthesize native Hindi voiceover with hi-IN-MadhurNeural and capture word timings."""
     text = normalize_tts_hi(text)
@@ -607,38 +612,128 @@ def align_captions(captions: list, boundaries: list, voice_dur: float, pad_start
     return timings
 
 
-def render_episode(day: int, out_dir: str):
+def build_adaptive_texts(ep: dict, hook_style: str, visual_preset: str, caption_style: str, cta_variant: str, hashtag_set: str):
+    """Apply optimizer arms to TTS voiceover, visual captions, and IG caption with strict guardrails."""
+    h_cfg = HOOK_STYLES.get(hook_style) or HOOK_STYLES[DEFAULT_ARMS["hook_style"]]
+    v_cfg = VISUAL_PRESETS.get(visual_preset) or VISUAL_PRESETS[DEFAULT_ARMS["visual_preset"]]
+    c_cfg = CAPTION_STYLES.get(caption_style) or CAPTION_STYLES[DEFAULT_ARMS["caption_style"]]
+    cta_cfg = CTA_VARIANTS.get(cta_variant) or CTA_VARIANTS[DEFAULT_ARMS["cta_variant"]]
+    tags = HASHTAG_SETS.get(hashtag_set) or HASHTAG_SETS[DEFAULT_ARMS["hashtag_set"]]
+
+    # 1. Adapt TTS voiceover (pure Devanagari + ZWNJ lagna normalization)
+    base_vo = ep["voiceover_hi"].strip()
+    if cta_variant != DEFAULT_ARMS["cta_variant"]:
+        # Replace final sentence (the default kundlireports.com CTA sentence) with chosen CTA variant
+        sents = [x.strip() for x in re.split(r"(?<=।)\s+", base_vo) if x.strip()]
+        if len(sents) >= 2 and "कुंडली रिपोर्ट्स डॉट कॉम" in sents[-1]:
+            base_vo = " ".join(sents[:-1] + [cta_cfg["tts_line"]])
+    tts_text = normalize_tts_hi((h_cfg["tts_prefix"] + base_vo).strip())
+
+    # 2. Build clean visual caption chunks respecting visual_preset density
+    vis_text = vis_lagna(tts_text)
+    max_w = int(v_cfg["caption_max_words"])
+    raw_clauses = [c.strip() for c in re.split(r"[।?!,;—]+", vis_text) if c.strip()]
+    chunks = []
+    for cl in raw_clauses:
+        words = cl.split()
+        i = 0
+        while i < len(words):
+            rem = len(words) - i
+            if rem <= max_w:
+                chunks.append(" ".join(words[i:]))
+                break
+            chunks.append(" ".join(words[i:i + max_w]))
+            i += max_w
+    while len(chunks) > 10:
+        best = min(range(len(chunks) - 1), key=lambda k: len(chunks[k].split()) + len(chunks[k + 1].split()))
+        chunks[best] = chunks[best] + " " + chunks[best + 1]
+        del chunks[best + 1]
+    captions_vis = [vis_lagna(c) for c in chunks] if chunks else [vis_lagna(c) for c in ep["captions_hi"]]
+
+    # 3. Build Instagram caption with selected caption_style, cta_variant, and hashtag_set
+    orig_lines = [ln.strip() for ln in ep["caption_ig"].splitlines() if ln.strip()]
+    bullets = [ln for ln in orig_lines if ln.startswith("•")]
+    if not bullets:
+        bullets = [f"• {vis_lagna(ep['subtitle_hi'])}"]
+    orig_tags = re.findall(r"#[\w\u0900-\u097F]+", ep["caption_ig"])
+    merged_tags = []
+    for t in list(tags) + orig_tags:
+        if t not in merged_tags:
+            merged_tags.append(t)
+    tag_str = " ".join(merged_tags[:14])
+
+    parts = [vis_lagna(ep["hook_hi"]), ""]
+    if c_cfg["prompt_line"]:
+        parts.append(c_cfg["prompt_line"])
+    parts.append(f"{c_cfg['header_icon']} {vis_lagna(ep['title_hi'])}")
+    parts.extend(bullets[:4])
+    parts.append("")
+    parts.append(cta_cfg["ig_line"])
+    parts.append("")
+    parts.append("🤖 AI-सहायता प्राप्त विज़ुअल्स और वॉइसओवर")
+    parts.append("")
+    parts.append(tag_str)
+    ig_caption = vis_lagna("\n".join(parts))
+
+    # Strict runtime guardrail enforcement before touching TTS or ffmpeg!
+    assert_guardrails(
+        tts_text,
+        visual_texts=[vis_lagna(ep["title_hi"]), vis_lagna(ep["subtitle_hi"]), h_cfg["visual_badge"]] + captions_vis,
+        ig_caption=ig_caption,
+    )
+    return tts_text, captions_vis, ig_caption, h_cfg, v_cfg
+
+
+def render_episode(
+    day: int,
+    out_dir: str,
+    episode_id: int = None,
+    hook_style: str = DEFAULT_ARMS["hook_style"],
+    visual_preset: str = DEFAULT_ARMS["visual_preset"],
+    caption_style: str = DEFAULT_ARMS["caption_style"],
+    cta_variant: str = DEFAULT_ARMS["cta_variant"],
+    hashtag_set: str = DEFAULT_ARMS["hashtag_set"],
+):
     t0 = time.time()
+    target_ep_id = episode_id if episode_id is not None else day
     data = json.load(open(DATA_PATH, encoding="utf-8"))
-    ep = next((x for x in data if x["day"] == day), None)
+    ep = next((x for x in data if x["day"] == target_ep_id), None)
     if not ep:
-        raise SystemExit(f"Day {day} not found in {DATA_PATH}")
+        raise SystemExit(f"Episode {target_ep_id} not found in {DATA_PATH}")
+
+    tts_text, caps, ig_caption, h_cfg, v_cfg = build_adaptive_texts(
+        ep, hook_style, visual_preset, caption_style, cta_variant, hashtag_set
+    )
 
     os.makedirs(out_dir, exist_ok=True)
-    tmp = tempfile.mkdtemp(prefix=f"kr_hi_d{day}_")
+    tmp = tempfile.mkdtemp(prefix=f"kr_hi_d{day}_e{target_ep_id}_")
     try:
-        # 1. Synthesize native Hindi TTS
+        # 1. Synthesize native Hindi TTS (always hi-IN-MadhurNeural, +0%, +0Hz)
         raw_voice_mp3 = os.path.join(tmp, "voice_raw.mp3")
-        boundaries = asyncio.run(synth_tts(ep["voiceover_hi"], raw_voice_mp3))
+        boundaries = asyncio.run(synth_tts(tts_text, raw_voice_mp3))
         voice_dur = probe_duration(raw_voice_mp3)
         pad_start = 0.30
         pad_end = 1.10
         total_dur = round(voice_dur + pad_start + pad_end, 2)
-        print(f"Day {day}: TTS synthesized ({voice_dur:.2f}s, {len(boundaries)} boundaries) -> total {total_dur:.2f}s", flush=True)
+        print(
+            f"Day {day} (Ep {target_ep_id}): TTS synthesized ({voice_dur:.2f}s, {len(boundaries)} boundaries) "
+            f"arms=[{hook_style}/{visual_preset}/{caption_style}/{cta_variant}/{hashtag_set}] -> total {total_dur:.2f}s",
+            flush=True,
+        )
 
         # 2. Synthesize ambient Vedic drone + mix & normalize audio to -14 LUFS
         amb_wav = os.path.join(tmp, "ambient.wav")
-        synth_ambient_wav(total_dur, amb_wav, seed=day * 137)
+        synth_ambient_wav(total_dur, amb_wav, seed=target_ep_id * 137)
         final_audio = os.path.join(tmp, "audio_master.m4a")
+        amb_vol = float(v_cfg["ambient_vol"])
 
-        # Voice sits cleanly on top; ambient sits ~-22 dB relative to voice
         audio_cmd = [
             "ffmpeg", "-y", "-v", "error",
             "-i", raw_voice_mp3,
             "-i", amb_wav,
             "-filter_complex",
             f"[0:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=80,adelay={int(pad_start*1000)}|{int(pad_start*1000)},apad=whole_dur={total_dur:.2f}[v];"
-            f"[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.14[a];"
+            f"[1:a]aresample=48000,aformat=channel_layouts=stereo,volume={amb_vol:.2f}[a];"
             f"[v][a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]",
             "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
             final_audio,
@@ -646,7 +741,7 @@ def render_episode(day: int, out_dir: str):
         subprocess.run(audio_cmd, check=True)
 
         # 3. Generate procedural cosmic layers + custom cover + caption PNGs
-        bg_img = make_nebula_bg(ep["theme"], seed=day * 997)
+        bg_img = make_nebula_bg(ep["theme"], seed=target_ep_id * 997)
         bg_path = os.path.join(tmp, "bg.png")
         bg_img.save(bg_path, "PNG")
 
@@ -654,14 +749,18 @@ def render_episode(day: int, out_dir: str):
         mandala_path = os.path.join(tmp, "mandala.png")
         mandala_img.save(mandala_path, "PNG")
 
-        hud_img = make_hud_overlay(ep)
+        hud_img = make_hud_overlay(
+            ep,
+            display_day=day,
+            badge_text=h_cfg["visual_badge"],
+            accent_boost=float(v_cfg["accent_boost"]),
+        )
         hud_path = os.path.join(tmp, "hud.png")
         hud_img.save(hud_path, "PNG")
 
         cover_path = os.path.join(out_dir, "cover.jpg")
         make_cover_jpg(ep, bg_img, mandala_img, cover_path)
 
-        caps = ep["captions_hi"]
         timings = align_captions(caps, boundaries, voice_dur, pad_start=pad_start)
         cap_paths = []
         for idx, ctext in enumerate(caps):
@@ -672,9 +771,12 @@ def render_episode(day: int, out_dir: str):
         # 4. Composite & encode 1080x1920 30fps H.264 High yuv420p MP4 via ffmpeg
         reel_path = os.path.join(out_dir, "reel.mp4")
         preset = os.environ.get("X264_PRESET", "medium")
-        acc_hex = "0x%02x%02x%02x" % THEMES[ep["theme"]]["accent"]
+        acc_rgb = _boost_rgb(THEMES[ep["theme"]]["accent"], float(v_cfg["accent_boost"]))
+        acc_hex = "0x%02x%02x%02x" % acc_rgb
+        mand_speed = float(v_cfg["mandala_speed"])
+        pan_x = round(88.0 * float(v_cfg["bg_pan_amp"]), 1)
+        pan_y = round(120.0 * float(v_cfg["bg_pan_amp"]), 1)
 
-        # Fast single-decode inputs: decode each PNG once, repeat in memory!
         n_frames = int(math.ceil(total_dur * FPS))
         cmd = [
             "ffmpeg", "-y", "-v", "error",
@@ -687,31 +789,26 @@ def render_episode(day: int, out_dir: str):
             cmd.extend(["-i", cp])
 
         fc = []
-        # Smooth Ken Burns sinusoidal pan across 1296x2304 nebula -> 1080x1920 (decoded ONCE!)
         fc.append(
             f"[0:v]loop=loop={n_frames}:size=1:start=0,setpts=N/({FPS}*TB),"
-            f"crop=1080:1920:x='108+88*sin(t*0.18)':y='192+120*cos(t*0.14)',format=yuv420p[bg]"
+            f"crop=1080:1920:x='108+{pan_x}*sin(t*0.18)':y='192+{pan_y}*cos(t*0.14)',format=yuv420p[bg]"
         )
-        # Smoothly rotating Vedic Kundli / Zodiac mandala centered at y=465 (decoded ONCE!)
         fc.append(
             f"[1:v]format=rgba,loop=loop={n_frames}:size=1:start=0,setpts=N/({FPS}*TB),"
-            f"rotate='t*0.13':c=none:ow=900:oh=900[mand]"
+            f"rotate='t*{mand_speed:.3f}':c=none:ow=900:oh=900[mand]"
         )
         fc.append("[bg][mand]overlay=x=(W-w)/2:y=465:format=auto[v1]")
-        # Static HUD overlay (decoded ONCE, repeated automatically via eof_action=repeat)
         fc.append("[v1][2:v]overlay=0:0:eof_action=repeat:format=auto[v2]")
 
         prev = "v2"
         for idx, (st, en) in enumerate(timings):
             inp_idx = 4 + idx
             nxt = f"vc{idx}"
-            # Single-frame PNG overlaid cleanly on exact time window (0 redundant PNG decodes!)
             fc.append(
                 f"[{prev}][{inp_idx}:v]overlay=x=0:y=1050:eof_action=repeat:enable='between(t,{st:.2f},{en:.2f})':format=auto[{nxt}]"
             )
             prev = nxt
 
-        # Fast animated golden progress bar (800x6 strip, zero geq overhead: crop a 1600x6 2-tone bar!)
         fc.append(
             f"color=c={acc_hex}:s=800x6:r={FPS}:d={total_dur:.2f}[pb_fg];"
             f"color=c=white@0.22:s=800x6:r={FPS}:d={total_dur:.2f},format=rgba[pb_bg];"
@@ -735,26 +832,35 @@ def render_episode(day: int, out_dir: str):
         ])
         subprocess.run(cmd, check=True)
 
-        # 5. Write Instagram caption + info.json
+        # 5. Write Instagram caption + meta.json + info.json
         cap_path = os.path.join(out_dir, "caption.txt")
         with open(cap_path, "w", encoding="utf-8") as f:
-            f.write(ep["caption_ig"].strip() + "\n")
+            f.write(ig_caption.strip() + "\n")
 
-        info = {
+        meta = {
             "day": day,
+            "episode_id": target_ep_id,
             "date": ep["date"],
             "source": "render_hi",
             "voice": VOICE,
-            "title_hi": ep["title_hi"],
+            "module": ep["module"],
+            "cluster": module_to_cluster(ep["module"]),
+            "title_hi": vis_lagna(ep["title_hi"]),
             "theme": ep["theme"],
+            "hook_style": hook_style,
+            "visual_preset": visual_preset,
+            "caption_style": caption_style,
+            "cta_variant": cta_variant,
+            "hashtag_set": hashtag_set,
             "duration_s": total_dur,
             "render_seconds": round(time.time() - t0, 2),
         }
-        with open(os.path.join(out_dir, "info.json"), "w", encoding="utf-8") as f:
-            json.dump(info, f, ensure_ascii=False, indent=2)
+        for fname in ("meta.json", "info.json"):
+            with open(os.path.join(out_dir, fname), "w", encoding="utf-8") as f:
+                json.dump(meta, f, ensure_ascii=False, indent=2)
 
         print(
-            f"DONE Day {day} ({ep['title_hi']}) in {time.time()-t0:.1f}s -> "
+            f"DONE Day {day} / Ep {target_ep_id} ({ep['title_hi']}) in {time.time()-t0:.1f}s -> "
             f"{reel_path} ({os.path.getsize(reel_path):,} bytes), cover ({os.path.getsize(cover_path):,} bytes)",
             flush=True,
         )
@@ -764,10 +870,25 @@ def render_episode(day: int, out_dir: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--day", type=int, required=True)
+    ap.add_argument("--day", type=int, required=True, help="Scheduled slot day (11-365)")
+    ap.add_argument("--episode-id", type=int, default=None, help="Episode ID in reels_365_hi.json (defaults to --day)")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--hook-style", default=DEFAULT_ARMS["hook_style"])
+    ap.add_argument("--visual-preset", default=DEFAULT_ARMS["visual_preset"])
+    ap.add_argument("--caption-style", default=DEFAULT_ARMS["caption_style"])
+    ap.add_argument("--cta-variant", default=DEFAULT_ARMS["cta_variant"])
+    ap.add_argument("--hashtag-set", default=DEFAULT_ARMS["hashtag_set"])
     a = ap.parse_args()
-    render_episode(a.day, a.out)
+    render_episode(
+        day=a.day,
+        out_dir=a.out,
+        episode_id=a.episode_id,
+        hook_style=a.hook_style,
+        visual_preset=a.visual_preset,
+        caption_style=a.caption_style,
+        cta_variant=a.cta_variant,
+        hashtag_set=a.hashtag_set,
+    )
 
 
 if __name__ == "__main__":

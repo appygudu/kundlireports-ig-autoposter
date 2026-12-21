@@ -3,14 +3,27 @@
 
 Schedule: START_DATE=2026-12-19 (Day 1) .. 2027-12-18 (Day 365), driven by data/reels_365_hi.json:
   - Days 1-10 (2026-12-19..2026-12-28): source=prerecorded_release (release hindi-vfx-dec19-28)
-      marker: posted/hindi-vfx-dec19-28-day-XX.json (preserves existing Day 01 live post)
+      marker: posted/hindi-vfx-dec19-28-day-XX.json (100% unchanged)
   - Days 11-365 (2026-12-29..2027-12-18): source=render_hi (scripts/render_reel_hi.py, hi-IN-MadhurNeural)
+      Reads analytics/performance_state.json (falling back gracefully to sequential order &
+      default presets if absent) to resolve episode_id and adaptive experiment arms.
       marker: posted/hindi-365-day-XXX.json
   - Outside 1..365: skips cleanly. Never falls back to old English render_reel.py.
 """
 import datetime as dt
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from optimizer_presets import (
+    CAPTION_STYLES,
+    CTA_VARIANTS,
+    DEFAULT_ARMS,
+    HASHTAG_SETS,
+    HOOK_STYLES,
+    VISUAL_PRESETS,
+)
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 REPO = (os.environ.get("GITHUB_REPOSITORY") or "appygudu/kundlireports-ig-autoposter").strip()
@@ -36,11 +49,15 @@ marker = ""
 slug = f"day-{day:03d}"
 day2 = f"{day:02d}"
 video_url = cover_url = caption_url = ""
+episode_id = day
+arms = dict(DEFAULT_ARMS)
 
 if not skip:
-    data_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "reels_365_hi.json")
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    data_path = os.path.join(repo_root, "data", "reels_365_hi.json")
     episodes = json.load(open(data_path, encoding="utf-8"))
-    ep = next((x for x in episodes if x["day"] == day), None)
+    ep_by_id = {x["day"]: x for x in episodes}
+    ep = ep_by_id.get(day)
     if not ep:
         raise SystemExit(f"day {day} missing from data/reels_365_hi.json")
     source = ep["source"]
@@ -55,20 +72,44 @@ if not skip:
     elif source == "render_hi":
         slug = f"day-{day:03d}"
         marker = f"hindi-365-day-{day:03d}"
+        state_path = os.path.join(repo_root, "analytics", "performance_state.json")
+        if os.path.exists(state_path):
+            try:
+                state = json.load(open(state_path, encoding="utf-8"))
+                sched = state.get("schedule_order") or {}
+                mapped = sched.get(str(day))
+                if isinstance(mapped, int) and 11 <= mapped <= 365 and mapped in ep_by_id:
+                    episode_id = mapped
+                u_arms = (state.get("upcoming_arms") or {}).get(str(day)) or (state.get("summary") or {}).get("next_arms") or {}
+                valid_maps = {
+                    "hook_style": HOOK_STYLES,
+                    "visual_preset": VISUAL_PRESETS,
+                    "caption_style": CAPTION_STYLES,
+                    "cta_variant": CTA_VARIANTS,
+                    "hashtag_set": HASHTAG_SETS,
+                }
+                for k, vmap in valid_maps.items():
+                    if u_arms.get(k) in vmap:
+                        arms[k] = u_arms[k]
+            except Exception as e:
+                print(f"::warning::Failed to read analytics/performance_state.json ({e}); using sequential fallback.")
     else:
         raise SystemExit(f"unsupported source: {source!r}")
 else:
     print("Outside 365-day Hindi Reel schedule window — skipping")
 
 print(
-    f"today(IST)={today} start={START} day={day} source={source} "
-    f"slug={slug} marker={marker or '-'} override={override or '-'} skip={str(skip).lower()}"
+    f"today(IST)={today} start={START} day={day} episode_id={episode_id} source={source} "
+    f"slug={slug} marker={marker or '-'} arms={arms if source == 'render_hi' else '-'} "
+    f"override={override or '-'} skip={str(skip).lower()}"
 )
 
 out = os.environ.get("GITHUB_OUTPUT")
 if out:
     with open(out, "a", encoding="utf-8") as f:
-        f.write(f"day={day}\nday2={day2}\nskip={str(skip).lower()}\nslug={slug}\n")
+        f.write(f"day={day}\nday2={day2}\nepisode_id={episode_id}\nskip={str(skip).lower()}\nslug={slug}\n")
         f.write(f"marker={marker}\nsource={source}\nbatch={release_tag}\n")
+        for k, v in arms.items():
+            f.write(f"{k}={v}\n")
         if video_url:
             f.write(f"video_url={video_url}\ncover_url={cover_url}\ncaption_url={caption_url}\n")

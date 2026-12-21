@@ -92,7 +92,7 @@ jobs:
           print('reel.mp4 bytes:', os.path.getsize(v), '| cover.jpg bytes:', os.path.getsize(c), '| caption chars:', len(s))
           PY
 
-      # --- Path B: Days 11-365 (Native Hindi Vedic Astrology Renderer with hi-IN-MadhurNeural) ---
+      # --- Path B: Days 11-365 (Adaptive Native Hindi Renderer with hi-IN-MadhurNeural) ---
       - uses: actions/setup-python@v5
         if: steps.mode.outputs.publish != '' && steps.day.outputs.source == 'render_hi'
         with:
@@ -107,11 +107,20 @@ jobs:
           python3 -c "from PIL import features; assert features.check('raqm'), 'raqm missing'; print('raqm: OK')"
           python3 scripts/validate_data_hi.py
 
-      - name: Render Native Hindi Reel (Days 11-365)
+      - name: Render Native Hindi Reel (Days 11-365, adaptive arms)
         if: steps.mode.outputs.publish != '' && steps.day.outputs.source == 'render_hi'
         env:
           X264_PRESET: medium
-        run: python3 scripts/render_reel_hi.py --day ${{ steps.day.outputs.day }} --out out/${{ steps.day.outputs.slug }}
+        run: |
+          python3 scripts/render_reel_hi.py \
+            --day "${{ steps.day.outputs.day }}" \
+            --episode-id "${{ steps.day.outputs.episode_id }}" \
+            --hook-style "${{ steps.day.outputs.hook_style }}" \
+            --visual-preset "${{ steps.day.outputs.visual_preset }}" \
+            --caption-style "${{ steps.day.outputs.caption_style }}" \
+            --cta-variant "${{ steps.day.outputs.cta_variant }}" \
+            --hashtag-set "${{ steps.day.outputs.hashtag_set }}" \
+            --out "out/${{ steps.day.outputs.slug }}"
 
       - name: Keep assets as artifact (7 days)
         if: steps.mode.outputs.publish != ''
@@ -122,14 +131,19 @@ jobs:
             out/${{ steps.day.outputs.slug }}/reel.mp4
             out/${{ steps.day.outputs.slug }}/cover.jpg
             out/${{ steps.day.outputs.slug }}/caption.txt
+            out/${{ steps.day.outputs.slug }}/meta.json
           retention-days: 7
 
       - name: Dry-run summary (no posting)
         if: steps.mode.outputs.publish == 'false'
         run: |
           echo "DRY RUN — nothing will be posted to Instagram."
-          echo "day    : ${{ steps.day.outputs.day }} (source=${{ steps.day.outputs.source }}, marker=posted/${{ steps.day.outputs.marker }}.json)"
+          echo "day    : ${{ steps.day.outputs.day }} | episode_id: ${{ steps.day.outputs.episode_id }} (source=${{ steps.day.outputs.source }}, marker=posted/${{ steps.day.outputs.marker }}.json)"
           ls -la "out/${{ steps.day.outputs.slug }}"
+          if [ -f "out/${{ steps.day.outputs.slug }}/meta.json" ]; then
+            echo "----- meta.json -----"
+            cat "out/${{ steps.day.outputs.slug }}/meta.json"
+          fi
           echo "----- caption preview -----"
           cat "out/${{ steps.day.outputs.slug }}/caption.txt"
           echo "---------------------------"
@@ -171,11 +185,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release delete "${{ steps.rel.outputs.tag }}" --yes --cleanup-tag || true
 
-      - name: Log the post (idempotency marker)
+      - name: Log the post (idempotency marker + experiment metadata)
         if: steps.pub.outcome == 'success'
         env:
           MARKER: ${{ steps.day.outputs.marker }}
+          SLUG: ${{ steps.day.outputs.slug }}
           DAY: ${{ steps.day.outputs.day }}
+          EPISODE_ID: ${{ steps.day.outputs.episode_id }}
           SOURCE: ${{ steps.day.outputs.source }}
           BATCH: ${{ steps.day.outputs.batch }}
           VIDEO_URL: ${{ steps.rel.outputs.video || steps.day.outputs.video_url }}
@@ -187,8 +203,11 @@ jobs:
           python3 - <<'PY'
           import json, datetime, os
           e = os.environ
-          info = dict(
+          meta_path = f"out/{e['SLUG']}/meta.json"
+          info = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
+          info.update(dict(
               day=int(e['DAY']),
+              episode_id=int(e['EPISODE_ID']),
               source=e['SOURCE'],
               batch=e['BATCH'] if e['SOURCE'] == 'prerecorded_release' else 'hindi-365',
               video_url=e['VIDEO_URL'],
@@ -196,7 +215,7 @@ jobs:
               media_id=e['MEDIA_ID'],
               permalink=e['PERMALINK'],
               posted_at_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-          )
+          ))
           json.dump(info, open(f"posted/{e['MARKER']}.json", 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
           PY
           git config user.name "kundlireports-bot"
