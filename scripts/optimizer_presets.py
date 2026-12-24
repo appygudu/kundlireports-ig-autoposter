@@ -138,12 +138,12 @@ CTA_VARIANTS = {
     "free_kundli": {
         "label": "Free Kundli Direct CTA",
         "tts_line": "अपनी जन्म कुंडली में यह स्थिति आज ही कुंडली रिपोर्ट्स डॉट कॉम पर निशुल्क देखें।",
-        "ig_line": "👉 मुफ्त जन्म कुंडली और विस्तृत रिपोर्ट: https://kundlireports.com/hi/",
+        "ig_line": "👉 मुफ्त जन्म कुंडली और विस्तृत रिपोर्ट: https://kundlireports.com/",
     },
     "save_and_check": {
         "label": "Save + Check Kundli CTA",
         "tts_line": "इस जानकारी को सेव करें और अपनी पूरी जन्म कुंडली कुंडली रिपोर्ट्स डॉट कॉम पर निशुल्क जांचें।",
-        "ig_line": "🔖 इस रील को सेव करें और अपनी कुंडली निशुल्क देखें: https://kundlireports.com/hi/",
+        "ig_line": "🔖 इस रील को सेव करें और अपनी कुंडली निशुल्क देखें: https://kundlireports.com/",
     },
     "share_family": {
         "label": "Share + Full Report CTA",
@@ -153,7 +153,7 @@ CTA_VARIANTS = {
     "dasha_focus": {
         "label": "Dasha & Planet Strength CTA",
         "tts_line": "अपनी वर्तमान महादशा और ग्रह बल की सटीक गणना आज ही कुंडली रिपोर्ट्स डॉट कॉम पर देखें।",
-        "ig_line": "⏳ अपनी महादशा, नवमांश और ग्रह बल जानें: https://kundlireports.com/hi/",
+        "ig_line": "⏳ अपनी महादशा, नवमांश और ग्रह बल जानें: https://kundlireports.com/",
     },
 }
 

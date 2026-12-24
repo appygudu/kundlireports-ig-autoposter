@@ -286,7 +286,7 @@ def build():
             theme=theme,
             hook_hi=hook,
             voiceover_hi=vo,
-            bullets=[title, sub, "सटीक ज्योतिषीय मार्गदर्शन के लिए kundlireports.com/hi/ देखें"],
+            bullets=[title, sub, "सटीक ज्योतिषीय मार्गदर्शन के लिए kundlireports.com/ देखें"],
             extra_tags=["#कुंडलीविश्लेषण", "#वैदिकउपाय", "#जीवनमार्गदर्शन"],
         ))
 

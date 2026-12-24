@@ -370,7 +370,7 @@ def make_hud_overlay(ep: dict, display_day: int = None, badge_text: str = "рд╡ре
     f_cta = load_font("Inter-Variable.ttf", 32, weight=700)
     f_cta_hi = load_font("NotoSansDevanagari.ttf", 28, weight=600)
 
-    cta_text = "kundlireports.com/hi/"
+    cta_text = "kundlireports.com/"
     cbb = d.textbbox((0, 0), cta_text, font=f_cta)
     cw = cbb[2] - cbb[0] + 72
     cx1 = (W - cw) // 2
@@ -474,7 +474,7 @@ def make_cover_jpg(ep: dict, bg_rgb: Image.Image, mandala_rgba: Image.Image, out
     d.line((340, ny + 28, 740, ny + 28), fill=(*acc, 190), width=3)
 
     # URL pill inside 1:1 square (y <= 1340)
-    url = "kundlireports.com/hi/"
+    url = "kundlireports.com/"
     ubb = d.textbbox((0, 0), url, font=f_url)
     uw = ubb[2] - ubb[0] + 76
     ux1 = (W - uw) // 2

@@ -85,7 +85,7 @@ def make_ig_caption(title_hi: str, hook_hi: str, bullets: list, cta_line: str, e
         f"📌 {title_hi}\n"
         f"{bullet_block}\n\n"
         f"🔮 {cta_line}\n"
-        f"👉 मुफ्त जन्म कुंडली और विस्तृत रिपोर्ट: https://kundlireports.com/hi/\n\n"
+        f"👉 मुफ्त जन्म कुंडली और विस्तृत रिपोर्ट: https://kundlireports.com/\n\n"
         f"🤖 AI-सहायता प्राप्त विज़ुअल्स और वॉइसओवर\n\n"
         f"{tag_str}"
     )

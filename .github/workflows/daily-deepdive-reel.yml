@@ -1,0 +1,171 @@
+name: Daily Deep-Dive Reel
+
+on:
+  schedule:
+    - cron: '30 5 * * *'   # 05:30 UTC = 11:00 AM IST = 1:30 PM SGT, every day (8 h before Daily Reel at 9:30 PM SGT)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true = render + verify only, never post; false = publish to Instagram'
+        type: boolean
+        required: false
+        default: true
+      day:
+        description: 'Deep-dive day number (1-365). Leave empty for today.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write   # temporary release asset + daily posted log
+
+concurrency:
+  group: daily-deepdive-reel
+  cancel-in-progress: false
+
+env:
+  START_DATE: '2026-12-25'   # Day 1 (IST) -> Day 365 = 2027-12-24
+  TOTAL_DAYS: '365'
+
+jobs:
+  deepdive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out today's Deep-Dive Reel
+        id: day
+        env:
+          DAY_OVERRIDE: ${{ github.event.inputs.day }}
+        run: python3 scripts/compute_deepdive_day.py
+
+      - name: Already posted?
+        id: posted
+        if: steps.day.outputs.skip != 'true'
+        run: |
+          MARKER="posted/${{ steps.day.outputs.marker }}.json"
+          if [ -f "$MARKER" ]; then
+            echo "$MARKER exists; this day was already posted. Nothing to do."; echo "done=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No marker $MARKER yet."; echo "done=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Decide mode
+        id: mode
+        if: steps.day.outputs.skip != 'true' && steps.posted.outputs.done != 'true'
+        env:
+          HAS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN != '' && secrets.IG_USER_ID != '' }}
+        run: |
+          DRY="${{ github.event.inputs.dry_run }}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then DRY=false; fi
+          if [ -z "$DRY" ]; then DRY=true; fi
+          if [ "$HAS_TOKEN" != "true" ]; then echo "::warning::IG_USER_ID / IG_ACCESS_TOKEN secrets missing; dry-run only."; DRY=true; fi
+          echo "publish=$([ "$DRY" = "false" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "Mode: $([ "$DRY" = "false" ] && echo LIVE || echo DRY-RUN)"
+
+      - uses: actions/setup-python@v5
+        if: steps.mode.outputs.publish != ''
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install ffmpeg + HarfBuzz/raqm + Python deps
+        if: steps.mode.outputs.publish != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 > /dev/null
+          pip install -q -r requirements.txt
+          python3 -c "from PIL import features; assert features.check('raqm'), 'raqm missing'; print('raqm: OK')"
+          python3 scripts/validate_deepdive.py
+
+      - name: Render Deep-Dive Hindi Reel (hi-IN-MadhurNeural, brisk pace)
+        if: steps.mode.outputs.publish != ''
+        env:
+          X264_PRESET: medium
+        run: |
+          python3 scripts/render_deepdive_hi.py --day "${{ steps.day.outputs.day }}" --out "out/${{ steps.day.outputs.slug }}"
+
+      - name: Verify rendered assets
+        if: steps.mode.outputs.publish != ''
+        run: |
+          D="out/${{ steps.day.outputs.slug }}"
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$D/reel.mp4" | grep -qx '1080,1920'
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$D/reel.mp4" | grep -qx 'aac'
+          test -s "$D/cover.jpg" && test -s "$D/caption.txt"
+          grep -q 'kundlireports.com' "$D/caption.txt" && ! grep -q 'kundlireports.com/hi' "$D/caption.txt"
+          cat "$D/meta.json"
+
+      - name: Keep assets as artifact (7 days)
+        if: steps.mode.outputs.publish != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepdive-day-${{ steps.day.outputs.day }}
+          path: |
+            out/${{ steps.day.outputs.slug }}/reel.mp4
+            out/${{ steps.day.outputs.slug }}/cover.jpg
+            out/${{ steps.day.outputs.slug }}/caption.txt
+            out/${{ steps.day.outputs.slug }}/meta.json
+          retention-days: 7
+
+      - name: Dry-run summary (no posting)
+        if: steps.mode.outputs.publish == 'false'
+        run: |
+          echo "DRY RUN — nothing will be posted to Instagram."
+          ls -la "out/${{ steps.day.outputs.slug }}"
+          echo "----- caption preview -----"
+          cat "out/${{ steps.day.outputs.slug }}/caption.txt"
+          echo "---------------------------"
+
+      - name: Upload temporary public release asset (live publish)
+        id: rel
+        if: steps.mode.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="tmp-${{ steps.day.outputs.slug }}-${{ github.run_id }}"
+          gh release create "$TAG" "out/${{ steps.day.outputs.slug }}/reel.mp4" "out/${{ steps.day.outputs.slug }}/cover.jpg" \
+            --title "temp upload ${{ steps.day.outputs.slug }}" \
+            --notes "Temporary asset for Instagram Graph API upload; deleted automatically." \
+            --prerelease
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "video=https://github.com/${{ github.repository }}/releases/download/$TAG/reel.mp4" >> "$GITHUB_OUTPUT"
+          echo "cover=https://github.com/${{ github.repository }}/releases/download/$TAG/cover.jpg" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to Instagram
+        id: pub
+        if: steps.mode.outputs.publish == 'true'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_BASE: ${{ secrets.IG_API_BASE }}
+        run: |
+          python3 scripts/publish_ig.py \
+            --video-url "${{ steps.rel.outputs.video }}" \
+            --cover-url "${{ steps.rel.outputs.cover }}" \
+            --caption-file "out/${{ steps.day.outputs.slug }}/caption.txt"
+
+      - name: Delete temporary release
+        if: always() && steps.rel.outputs.tag != '' && startsWith(steps.rel.outputs.tag, 'tmp-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete "${{ steps.rel.outputs.tag }}" --yes --cleanup-tag || true
+
+      - name: Log the post (idempotency marker)
+        if: steps.pub.outcome == 'success'
+        env:
+          MARKER: ${{ steps.day.outputs.marker }}
+          SLUG: ${{ steps.day.outputs.slug }}
+          MEDIA_ID: ${{ steps.pub.outputs.media_id }}
+          PERMALINK: ${{ steps.pub.outputs.permalink }}
+        run: |
+          mkdir -p posted/deepdive
+          python3 - <<'PY'
+          import json, datetime, os
+          e = os.environ
+          info = json.load(open(f"out/{e['SLUG']}/meta.json", encoding='utf-8'))
+          info.update(dict(media_id=e['MEDIA_ID'], permalink=e['PERMALINK'],
+              posted_at_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')))
+          json.dump(info, open(f"posted/{e['MARKER']}.json", 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+          PY
+          git config user.name "kundlireports-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posted/deepdive && git commit -m "Posted ${{ env.MARKER }}: ${{ steps.pub.outputs.permalink }}" && git pull --rebase -q && git push
