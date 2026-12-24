@@ -45,8 +45,17 @@ def main():
                 bad = sorted(set(ch for ch in s if not DEV_ALLOWED.match(ch)))
                 errors.append(f"day {d}: {field} not pure Devanagari: {bad[:8]}")
         ins = x.get("insights_hi") or []
-        if not (3 <= len(ins) <= 4):
-            errors.append(f"day {d}: expected 3-4 insights, got {len(ins)}")
+        if not (6 <= len(ins) <= 8):
+            errors.append(f"day {d}: expected 6-8 insights, got {len(ins)}")
+        hdrs = x.get("card_headers_hi") or []
+        if hdrs and len(hdrs) != len(ins):
+            errors.append(f"day {d}: card_headers_hi count {len(hdrs)} != insights {len(ins)}")
+        for h in hdrs:
+            if not h.strip() or not DEV_ALLOWED.match(h):
+                errors.append(f"day {d}: card_header invalid: {h!r}")
+        wc = len((x.get("voiceover_hi") or "").split())
+        if not (205 <= wc <= 320):
+            errors.append(f"day {d}: voiceover_hi word count {wc} outside 205..320 (1-2 min target)")
         for s in ins + (x.get("captions_hi") or []):
             if not s.strip() or not DEV_ALLOWED.match(s):
                 errors.append(f"day {d}: insight/caption empty or not pure Devanagari: {s[:40]!r}")

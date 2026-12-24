@@ -154,27 +154,27 @@ def finish_hud(img, st, ep):
     return img
 
 
-def make_insight_card(text, idx, n, theme_key):
-    """Key-insight card shown in sync with each insight (1080x330 RGBA)."""
+def make_insight_card(text, idx, n, theme_key, header_hi=None):
+    """Key-insight card shown in sync with each insight (1080x390 RGBA)."""
     th = base.THEMES[theme_key]
     acc = th["accent"]
-    cw, ch = W, 330
+    cw, ch = W, 390
     img = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     d = ImageDraw.Draw(img, "RGBA")
     f_h = base.load_font("NotoSansDevanagari.ttf", 30, weight=800)
-    size = 44
+    size = 40
     while True:
         f = base.load_font("NotoSansDevanagari.ttf", size, weight=600)
-        lines = base.wrap_text(d, text, f, 800)
-        if len(lines) <= 4 or size <= 32:
+        lines = base.wrap_text(d, text, f, 820)
+        if len(lines) <= 5 or size <= 28:
             break
         size -= 2
     sizes = [d.textbbox((0, 0), ln, font=f) for ln in lines]
     lhs = [b[3] - b[1] for b in sizes]
-    gap = 14
+    gap = 12
     text_h = sum(lhs) + gap * (len(lines) - 1)
-    head_h = 50
-    box_h = min(ch - 10, text_h + head_h + 56)
+    head_h = 46
+    box_h = min(ch - 10, text_h + head_h + 52)
     box_w = 900
     bx1, by1 = (cw - box_w) // 2, (ch - box_h) // 2
     glow = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
@@ -183,7 +183,7 @@ def make_insight_card(text, idx, n, theme_key):
     img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(14)))
     d = ImageDraw.Draw(img, "RGBA")
     d.rounded_rectangle((bx1, by1, bx1 + box_w, by1 + box_h), radius=32, fill=(8, 10, 22, 226), outline=(*acc, 225), width=3)
-    head = f"मुख्य बात {idx} / {n}"
+    head = f"{idx} / {n} • {header_hi}" if header_hi else f"मुख्य बात {idx} / {n}"
     hb = d.textbbox((0, 0), head, font=f_h)
     d.text(((cw - (hb[2] - hb[0])) // 2 - hb[0], by1 + 20 - hb[1]), head, font=f_h, fill=(*acc, 255))
     y = by1 + 20 + head_h + 6
@@ -297,23 +297,36 @@ def render(day, out_dir):
         ep["_cover_path"] = cover_path
         make_cover(ep, bg, base.make_vedic_mandala(ep["theme"], size=900))
 
-        # insight cards timed to sentences: sentence 0 = hook, last = closing, middle = insights
-        spans = sentence_spans(tts_text, boundaries, voice_dur, pad_start)
+        # insight cards timed accurately by character-share across [hook] + insights + [closing]
         insights = [vis_lagna(s) for s in ep["insights_hi"]]
+        card_headers = [vis_lagna(h) for h in (ep.get("card_headers_hi") or [])]
+        segs = [vis_lagna(ep["hook_hi"])] + insights + [vis_lagna(ep["closing_hi"])]
+        total_b = sum(max(1, len(b[2])) for b in boundaries) if boundaries else 0
+        timeline = []
+        acc_b = 0
+        for s_b, e_b, txt_b in boundaries:
+            a0 = acc_b / total_b
+            acc_b += max(1, len(txt_b))
+            timeline.append((a0, acc_b / total_b, s_b, e_b))
+        def _t_at(r):
+            for a0, a1, s_b, e_b in timeline:
+                if r <= a1:
+                    return s_b if a1 <= a0 else s_b + (e_b - s_b) * max(0.0, (r - a0) / (a1 - a0))
+            return voice_dur
+        total_c = sum(max(1, len(x)) for x in segs)
+        spans, c_acc = [], 0
+        for seg in segs:
+            s0 = _t_at(c_acc / total_c) if timeline else (c_acc / total_c) * voice_dur
+            c_acc += max(1, len(seg))
+            s1 = _t_at(c_acc / total_c) if timeline else (c_acc / total_c) * voice_dur
+            spans.append((s0 + pad_start, s1 + pad_start))
+        mid = spans[1:1 + len(insights)]
         cards = []
-        n_sent_expected = None
-        if len(spans) >= len(insights) + 2:
-            mid = spans[1:1 + len(insights)]
-        else:
-            # fallback: split the middle of the voice evenly
-            a = spans[0][1] if spans else pad_start
-            b = spans[-1][0] if len(spans) > 1 else voice_dur + pad_start
-            step = (b - a) / max(1, len(insights))
-            mid = [(a + i * step, a + (i + 1) * step) for i in range(len(insights))]
         for i, (s, e) in enumerate(mid):
             cp = os.path.join(tmp, f"ins_{i:02d}.png")
-            make_insight_card(insights[i], i + 1, len(insights), ep["theme"]).save(cp, "PNG")
-            cards.append((cp, s, e + 0.15))
+            hdr = card_headers[i] if i < len(card_headers) else None
+            make_insight_card(insights[i], i + 1, len(insights), ep["theme"], header_hi=hdr).save(cp, "PNG")
+            cards.append((cp, s, e + 0.12))
 
         caps = [vis_lagna(c) for c in ep["captions_hi"]]
         timings = base.align_captions(caps, boundaries, voice_dur, pad_start=pad_start)
@@ -342,7 +355,7 @@ def render(day, out_dir):
         idx = 4
         for k, (_, s, e) in enumerate(cards):
             nxt = f"vi{k}"
-            fc.append(f"[{prev}][{idx}:v]overlay=x=0:y=1000:eof_action=repeat:enable='between(t,{s:.2f},{e:.2f})':format=auto[{nxt}]")
+            fc.append(f"[{prev}][{idx}:v]overlay=x=0:y=965:eof_action=repeat:enable='between(t,{s:.2f},{e:.2f})':format=auto[{nxt}]")
             prev = nxt
             idx += 1
         for k, (s, e) in enumerate(timings):

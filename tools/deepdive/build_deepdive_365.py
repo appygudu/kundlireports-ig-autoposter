@@ -19,6 +19,7 @@ import kb_part2 as p2
 import kb_part3 as p3
 import kb_part4 as p4
 import kb_planets_houses as ph
+import deep_enrich
 
 START = dt.date(2026, 12, 25)
 
@@ -115,11 +116,16 @@ def build():
         day = idx + 1
         label, series, theme, tags = CATS[cat]
         topic, hook = item[0], item[1]
-        insights = list(item[2:])
+        raw_insights = list(item[2:])
+        insights, card_headers = deep_enrich.enrich(cat, topic, hook, raw_insights)
         numerology = cat in ("mulank", "bhagyank", "master", "birthdate", "loshu", "compat", "career_num")
         closing = (NUM_CLOSINGS if numerology else CLOSINGS)[day % (len(NUM_CLOSINGS) if numerology else len(CLOSINGS))]
         vo = " ".join([hook] + insights + [closing])
-        points = [s.rstrip("।") for s in insights]
+        # Concise 1-sentence bullet per card so IG caption stays rich & well under 2200 chars
+        points = []
+        for hdr, s in zip(card_headers, insights):
+            first_sent = s.split("।")[0].strip()
+            points.append(f"{hdr}: {first_sent}")
         ig_lines = [hook, "", f"📚 डीप डाइव • {series}", f"🔎 {topic}", ""]
         ig_lines += [f"• {p}" for p in points]
         ig_lines += ["", "👉 और गहराई से जानें: https://kundlireports.com", "",
@@ -137,6 +143,7 @@ def build():
             "subtitle_hi": f"डीप डाइव • {series}",
             "theme": theme,
             "hook_hi": hook,
+            "card_headers_hi": card_headers,
             "insights_hi": insights,
             "closing_hi": closing,
             "voiceover_hi": vo,

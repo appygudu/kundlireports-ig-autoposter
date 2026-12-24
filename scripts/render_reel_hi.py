@@ -44,6 +44,7 @@ FONT_DIR = os.path.join(REPO, "assets", "fonts")
 W, H = 1080, 1920
 FPS = 30
 VOICE = "hi-IN-MadhurNeural"
+TTS_RATE = os.environ.get("REEL_TTS_RATE", "+30%")
 
 THEMES = {
     "shani_obsidian": {
@@ -488,7 +489,7 @@ def make_cover_jpg(ep: dict, bg_rgb: Image.Image, mandala_rgba: Image.Image, out
 async def synth_tts(text: str, out_mp3: str):
     """Synthesize native Hindi voiceover with hi-IN-MadhurNeural and capture word timings."""
     text = normalize_tts_hi(text)
-    comm = edge_tts.Communicate(text, VOICE, rate="+0%", pitch="+0Hz", boundary="WordBoundary")
+    comm = edge_tts.Communicate(text, VOICE, rate=TTS_RATE, pitch="+0Hz", boundary="WordBoundary")
     boundaries = []
     with open(out_mp3, "wb") as f:
         async for chunk in comm.stream():
@@ -644,7 +645,7 @@ def build_adaptive_texts(ep: dict, hook_style: str, visual_preset: str, caption_
                 break
             chunks.append(" ".join(words[i:i + max_w]))
             i += max_w
-    while len(chunks) > 10:
+    while len(chunks) > 36:
         best = min(range(len(chunks) - 1), key=lambda k: len(chunks[k].split()) + len(chunks[k + 1].split()))
         chunks[best] = chunks[best] + " " + chunks[best + 1]
         del chunks[best + 1]

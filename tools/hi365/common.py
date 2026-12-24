@@ -2,6 +2,7 @@
 """Shared helpers for building data/reels_365_hi.json."""
 import datetime as dt
 import re
+from enrich_hi365 import enrich_voiceover
 
 START_DATE = dt.date(2026, 12, 19)
 
@@ -37,8 +38,8 @@ def sanitize_tts_hi(text: str) -> str:
     s = re.sub(r"लग्न(?!\u200c)", LAGN_TTS, s)
     return s
 
-def make_captions(voiceover_hi: str, explicit=None):
-    """Build 6-9 crisp 3-5 word Devanagari visual caption chunks."""
+def make_captions(voiceover_hi: str, explicit=None, max_chunks: int = 9):
+    """Build crisp Devanagari visual caption chunks."""
     if explicit:
         return [vis_lagna(c).strip() for c in explicit if c.strip()]
     # Display version restores standard 'लग्न' for visual reading
@@ -61,8 +62,8 @@ def make_captions(voiceover_hi: str, explicit=None):
             else:
                 chunks.append(" ".join(words[i:i+4]))
                 i += 4
-    # Merge if > 9 chunks or split if < 6
-    while len(chunks) > 9:
+    # Merge if > max_chunks
+    while len(chunks) > max_chunks:
         # merge shortest adjacent pair
         best = min(range(len(chunks) - 1), key=lambda k: len(chunks[k].split()) + len(chunks[k+1].split()))
         chunks[best] = chunks[best] + " " + chunks[best+1]
@@ -98,8 +99,9 @@ def ep(day: int, module: str, title_hi: str, subtitle_hi: str, theme: str,
        caption_ig_override: str = None, captions_override: list = None):
     assert theme in VALID_THEMES, f"Invalid theme: {theme}"
     date_str = (START_DATE + dt.timedelta(days=day - 1)).isoformat()
-    vo = sanitize_tts_hi(voiceover_hi)
-    caps = make_captions(vo, captions_override)
+    vo_raw = enrich_voiceover(day, module, title_hi, subtitle_hi, voiceover_hi) if day > 10 else voiceover_hi
+    vo = sanitize_tts_hi(vo_raw)
+    caps = make_captions(vo, captions_override, max_chunks=36 if day > 10 else 9)
     cap_ig = caption_ig_override if caption_ig_override else make_ig_caption(
         title_hi, hook_hi, bullets, cta_line, extra_tags
     )

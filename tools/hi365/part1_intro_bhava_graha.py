@@ -6,7 +6,8 @@ from common import ep
 def _read_day_cap(n: int) -> str:
     p = f"/workspace/kundlireports-reels/hindi-batch-2026-12/day-{n:02d}/caption.txt"
     if os.path.exists(p):
-        return open(p, encoding="utf-8").read().strip()
+        txt = open(p, encoding="utf-8").read().strip()
+        return txt.replace("kundlireports.com/hi/", "kundlireports.com/").replace("kundlireports.com/hi", "kundlireports.com")
     return ""
 
 def build():

@@ -164,12 +164,16 @@ def main():
 
         wc = len(vo.split())
         wc_list.append(wc)
-        if d > 10 and (wc < 50 or wc > 115):
-            errors.append(f"Day {d}: voiceover_hi word count {wc} outside 50..115")
+        if d > 10 and (wc < 205 or wc > 320):
+            errors.append(f"Day {d}: voiceover_hi word count {wc} outside 205..320 (1-2 min target)")
 
         caps = ep.get("captions_hi") or []
-        if not (5 <= len(caps) <= 10):
-            errors.append(f"Day {d}: captions_hi count={len(caps)} outside 5..10")
+        if d <= 10:
+            if not (5 <= len(caps) <= 10):
+                errors.append(f"Day {d}: captions_hi count={len(caps)} outside 5..10")
+        else:
+            if not (15 <= len(caps) <= 45):
+                errors.append(f"Day {d}: captions_hi count={len(caps)} outside 15..45")
 
         cap_ig = ep.get("caption_ig", "").strip()
         if not cap_ig or len(cap_ig) > 2200 or cap_ig.count("#") > 30:
