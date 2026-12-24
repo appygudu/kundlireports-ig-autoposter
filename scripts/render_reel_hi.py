@@ -487,20 +487,28 @@ def make_cover_jpg(ep: dict, bg_rgb: Image.Image, mandala_rgba: Image.Image, out
 
 
 async def synth_tts(text: str, out_mp3: str):
-    """Synthesize native Hindi voiceover with hi-IN-MadhurNeural and capture word timings."""
+    """Synthesize native Hindi voiceover with hi-IN-MadhurNeural and capture word timings (with retries)."""
     text = normalize_tts_hi(text)
-    comm = edge_tts.Communicate(text, VOICE, rate=TTS_RATE, pitch="+0Hz", boundary="WordBoundary")
-    boundaries = []
-    with open(out_mp3, "wb") as f:
-        async for chunk in comm.stream():
-            ctype = chunk.get("type")
-            if ctype == "audio":
-                f.write(chunk["data"])
-            elif ctype in ("WordBoundary", "SentenceBoundary"):
-                off_s = chunk.get("offset", 0) / 1e7
-                dur_s = chunk.get("duration", 0) / 1e7
-                boundaries.append((off_s, off_s + dur_s, chunk.get("text", "")))
-    return boundaries
+    last_err = None
+    for attempt in range(8):
+        try:
+            comm = edge_tts.Communicate(text, VOICE, rate=TTS_RATE, pitch="+0Hz", boundary="WordBoundary")
+            boundaries = []
+            with open(out_mp3, "wb") as f:
+                async for chunk in comm.stream():
+                    ctype = chunk.get("type")
+                    if ctype == "audio":
+                        f.write(chunk["data"])
+                    elif ctype in ("WordBoundary", "SentenceBoundary"):
+                        off_s = chunk.get("offset", 0) / 1e7
+                        dur_s = chunk.get("duration", 0) / 1e7
+                        boundaries.append((off_s, off_s + dur_s, chunk.get("text", "")))
+            if os.path.getsize(out_mp3) > 1000:
+                return boundaries
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+        await asyncio.sleep(2 + attempt * 2)
+    raise RuntimeError(f"TTS failed after retries: {last_err}")
 
 
 def probe_duration(path: str) -> float:
