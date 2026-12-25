@@ -237,7 +237,7 @@ def make_cover(ep, bg_rgb, mandala, out_path):
     cover.alpha_composite(m, ((W - 880) // 2, 500))
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shade, "RGBA")
-    sd.rounded_rectangle((84, 520, 996, 1380), radius=48, fill=(6, 8, 18, 175), outline=(*acc, 195), width=3)
+    sd.rounded_rectangle((84, 520, 996, 1380), radius=48, fill=(6, 8, 18, 185), outline=(*acc, 210), width=3)
     cover = Image.alpha_composite(cover, shade)
     d = ImageDraw.Draw(cover, "RGBA")
     f_k = base.load_font("Inter-Variable.ttf", 32, weight=800)

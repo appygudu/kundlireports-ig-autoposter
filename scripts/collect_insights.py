@@ -135,14 +135,47 @@ def fetch_media_insights(media_id: str) -> dict:
     }
 
 
+DEEPDIVE_HI_PATH = os.path.join(REPO, "data", "deepdive_365_hi.json")
+DEEPDIVE_EN_PATH = os.path.join(REPO, "data", "deepdive_365_en.json")
+
+
+def _infer_series(rel_path: str, rec: dict, source: str) -> str:
+    rel = rel_path.replace("\\", "/")
+    if rel.startswith("deepdive/") or rec.get("series") == "deepdive":
+        return "deepdive_hi"
+    if rel.startswith("english/") or rec.get("series") == "english_deepdive":
+        return "english_deepdive"
+    if source == "render_hi":
+        return "daily_hi"
+    if source in ("prerecorded_release", "hindi-batch"):
+        return "prerecorded_hi"
+    return "legacy"
+
+
 def load_posted_records() -> list:
-    episodes = {}
+    episodes_hi = {}
     if os.path.exists(DATA_PATH):
         for ep in json.load(open(DATA_PATH, encoding="utf-8")):
-            episodes[ep["day"]] = ep
+            episodes_hi[ep["day"]] = ep
+
+    episodes_dd_hi = {}
+    if os.path.exists(DEEPDIVE_HI_PATH):
+        for ep in json.load(open(DEEPDIVE_HI_PATH, encoding="utf-8")):
+            episodes_dd_hi[ep["day"]] = ep
+
+    episodes_dd_en = {}
+    if os.path.exists(DEEPDIVE_EN_PATH):
+        for ep in json.load(open(DEEPDIVE_EN_PATH, encoding="utf-8")):
+            episodes_dd_en[ep["day"]] = ep
+
+    paths = sorted(set(
+        glob.glob(os.path.join(POSTED_DIR, "*.json"))
+        + glob.glob(os.path.join(POSTED_DIR, "deepdive", "*.json"))
+        + glob.glob(os.path.join(POSTED_DIR, "english", "*.json"))
+    ))
 
     records = []
-    for path in sorted(glob.glob(os.path.join(POSTED_DIR, "*.json"))):
+    for path in paths:
         try:
             rec = json.load(open(path, encoding="utf-8"))
         except Exception as e:
@@ -151,14 +184,30 @@ def load_posted_records() -> list:
         mid = str(rec.get("media_id") or "").strip()
         if not mid:
             continue
+        rel_file = os.path.relpath(path, POSTED_DIR).replace("\\", "/")
         fname = os.path.basename(path)
-        source = rec.get("source") or ("legacy" if fname.startswith("day-00") else "unknown")
+        source = rec.get("source") or rec.get("series") or ("legacy" if fname.startswith("day-00") else "unknown")
+        series = _infer_series(rel_file, rec, source)
         day_num = rec.get("day")
-        episode_id = rec.get("episode_id") or (day_num if source in ("render_hi", "prerecorded_release", "hindi-batch") else None)
-        ep_obj = episodes.get(episode_id) if isinstance(episode_id, int) else None
 
-        module = rec.get("module") or (ep_obj.get("module") if ep_obj else rec.get("pillar") or "Pre-recorded / Legacy")
-        cluster = rec.get("cluster") or module_to_cluster(module)
+        if series == "deepdive_hi":
+            ep_obj = episodes_dd_hi.get(day_num) if isinstance(day_num, int) else None
+            episode_id = day_num
+            module = rec.get("category") or (ep_obj.get("category_label") if ep_obj else "Deep-Dive Hindi")
+            cluster = rec.get("cluster") or module_to_cluster(module)
+            title = rec.get("topic_hi") or (ep_obj.get("title_hi") if ep_obj else "")
+        elif series == "english_deepdive":
+            ep_obj = episodes_dd_en.get(day_num) if isinstance(day_num, int) else None
+            episode_id = day_num
+            module = rec.get("category") or (ep_obj.get("category_label") if ep_obj else "Deep-Dive English")
+            cluster = rec.get("cluster") or module_to_cluster(module)
+            title = rec.get("topic_en") or (ep_obj.get("title_en") if ep_obj else "")
+        else:
+            episode_id = rec.get("episode_id") or (day_num if source in ("render_hi", "prerecorded_release", "hindi-batch") else None)
+            ep_obj = episodes_hi.get(episode_id) if isinstance(episode_id, int) else None
+            module = rec.get("module") or (ep_obj.get("module") if ep_obj else rec.get("pillar") or "Pre-recorded / Legacy")
+            cluster = rec.get("cluster") or module_to_cluster(module)
+            title = rec.get("title_hi") or (ep_obj.get("title_hi") if ep_obj else rec.get("hook", ""))
 
         arms = {}
         for k, default_v in DEFAULT_ARMS.items():
@@ -166,17 +215,18 @@ def load_posted_records() -> list:
                 arms[k] = rec[k]
 
         records.append({
-            "file": fname,
+            "file": rel_file,
             "media_id": mid,
             "permalink": rec.get("permalink", ""),
             "posted_at_utc": rec.get("posted_at_utc", ""),
             "day": day_num,
             "episode_id": episode_id,
+            "series": series,
             "source": source,
             "batch": rec.get("batch") or rec.get("release") or "",
             "module": module,
             "cluster": cluster,
-            "title_hi": rec.get("title_hi") or (ep_obj.get("title_hi") if ep_obj else rec.get("hook", "")),
+            "title_hi": title,
             "arms": arms,
         })
     return records
@@ -208,7 +258,7 @@ def main():
         history = {"schema_version": 1, "updated_at_utc": now_iso, "reels": {}}
 
     records = load_posted_records()
-    print(f"Found {len(records)} published Reels in posted/*.json (date={today_utc})", flush=True)
+    print(f"Found {len(records)} published Reels across all series in posted/ (date={today_utc})", flush=True)
 
     if not TOKEN:
         print("::warning::IG_ACCESS_TOKEN not set; skipping live Graph API fetch and preserving existing history.", file=sys.stderr)
@@ -227,6 +277,7 @@ def main():
             "posted_at_utc": rec["posted_at_utc"],
             "day": rec["day"],
             "episode_id": rec["episode_id"],
+            "series": rec["series"],
             "source": rec["source"],
             "batch": rec["batch"],
             "module": rec["module"],

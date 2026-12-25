@@ -447,15 +447,14 @@ def make_cover_jpg(ep: dict, bg_rgb: Image.Image, mandala_rgba: Image.Image, out
     m_small = mandala_rgba.resize((880, 880), Image.Resampling.LANCZOS)
     cover.alpha_composite(m_small, ((W - 880) // 2, 500))
 
-    # Dark editorial readability vignette behind title inside 1:1 crop (y: 420..1500)
+    # High-contrast editorial card behind title inside 1:1 crop (y: 420..1500)
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shade, "RGBA")
-    sd.rounded_rectangle((84, 520, 996, 1380), radius=48, fill=(6, 8, 18, 150), outline=(*acc, 185), width=3)
+    sd.rounded_rectangle((84, 520, 996, 1380), radius=48, fill=(6, 8, 18, 182), outline=(*acc, 210), width=3)
     cover = Image.alpha_composite(cover, shade)
 
     d = ImageDraw.Draw(cover, "RGBA")
     f_kicker = load_font("NotoSansDevanagari.ttf", 36, weight=700)
-    f_title = load_font("NotoSerifDevanagari.ttf", 84, weight=800)
     f_sub = load_font("NotoSansDevanagari.ttf", 44, weight=600)
     f_url = load_font("Inter-Variable.ttf", 36, weight=700)
 
@@ -464,18 +463,25 @@ def make_cover_jpg(ep: dict, bg_rgb: Image.Image, mandala_rgba: Image.Image, out
     kbb = d.textbbox((0, 0), kicker, font=f_kicker)
     kw = kbb[2] - kbb[0] + 64
     kx1 = (W - kw) // 2
-    d.rounded_rectangle((kx1, 585, kx1 + kw, 650), radius=32, fill=(14, 16, 32, 220), outline=(*acc, 210), width=2)
-    d.text((kx1 + 32, 596), kicker, font=f_kicker, fill=(*acc, 255))
+    d.rounded_rectangle((kx1, 580, kx1 + kw, 646), radius=33, fill=(14, 16, 32, 232), outline=(*acc, 220), width=2)
+    d.text((kx1 + 32, 591), kicker, font=f_kicker, fill=(*acc, 255))
 
-    # Big bold title centered inside 1:1 square
-    ny = draw_centered_text(d, ep["title_hi"], 715, f_title, (255, 250, 238, 255), max_w=820, line_gap=18)
-    ny = draw_centered_text(d, ep["subtitle_hi"], ny + 22, f_sub, (*acc, 250), max_w=800, line_gap=14)
+    # Dynamic bold title centered inside 1:1 square (never crowds crop)
+    title_clean = vis_lagna(ep["title_hi"])
+    tsize = 88
+    while True:
+        f_title = load_font("NotoSerifDevanagari.ttf", tsize, weight=800)
+        if len(wrap_text(d, title_clean, f_title, 820)) <= 2 or tsize <= 64:
+            break
+        tsize -= 4
+    ny = draw_centered_text(d, title_clean, 706, f_title, (255, 250, 238, 255), max_w=820, line_gap=18)
+    ny = draw_centered_text(d, vis_lagna(ep["subtitle_hi"]), ny + 22, f_sub, (*acc, 250), max_w=800, line_gap=14)
 
     # Ornamental divider
-    d.line((340, ny + 28, 740, ny + 28), fill=(*acc, 190), width=3)
+    d.line((340, ny + 28, 740, ny + 28), fill=(*acc, 195), width=3)
 
-    # URL pill inside 1:1 square (y <= 1340)
-    url = "kundlireports.com/"
+    # Clean URL pill inside 1:1 square (y <= 1340, no trailing slash)
+    url = "kundlireports.com"
     ubb = d.textbbox((0, 0), url, font=f_url)
     uw = ubb[2] - ubb[0] + 76
     ux1 = (W - uw) // 2
@@ -665,18 +671,20 @@ def build_adaptive_texts(ep: dict, hook_style: str, visual_preset: str, caption_
     if not bullets:
         bullets = [f"• {vis_lagna(ep['subtitle_hi'])}"]
     orig_tags = re.findall(r"#[\w\u0900-\u097F]+", ep["caption_ig"])
+    # Pick 1 topic-specific tag from the episode + 4 tight niche tags = 5 total
+    topic_tags = [t for t in orig_tags if t not in tags][:1]
     merged_tags = []
-    for t in list(tags) + orig_tags:
+    for t in topic_tags + list(tags):
         if t not in merged_tags:
             merged_tags.append(t)
-    tag_str = " ".join(merged_tags[:14])
+    tag_str = " ".join(merged_tags[:5])
 
     parts = [vis_lagna(ep["hook_hi"]), ""]
+    parts.append(f"{c_cfg['header_icon']} {vis_lagna(ep['title_hi'])}")
+    parts.extend(bullets[:3])
+    parts.append("")
     if c_cfg["prompt_line"]:
         parts.append(c_cfg["prompt_line"])
-    parts.append(f"{c_cfg['header_icon']} {vis_lagna(ep['title_hi'])}")
-    parts.extend(bullets[:4])
-    parts.append("")
     parts.append(cta_cfg["ig_line"])
     parts.append("")
     parts.append("🤖 AI-सहायता प्राप्त विज़ुअल्स और वॉइसओवर")

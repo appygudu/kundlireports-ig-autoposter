@@ -204,15 +204,21 @@ def make_cover(ep, bg_rgb, mandala):
     cover.alpha_composite(m, ((W - 880) // 2, 500))
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shade, "RGBA")
-    sd.rounded_rectangle((84, 520, 996, 1380), radius=48, fill=(6, 8, 18, 160), outline=(*acc, 185), width=3)
+    sd.rounded_rectangle((84, 520, 996, 1380), radius=48, fill=(6, 8, 18, 182), outline=(*acc, 210), width=3)
     cover = Image.alpha_composite(cover, shade)
     d = ImageDraw.Draw(cover, "RGBA")
     f_k = base.load_font("NotoSansDevanagari.ttf", 38, weight=700)
-    f_t = base.load_font("NotoSerifDevanagari.ttf", 84, weight=800)
     f_s = base.load_font("NotoSansDevanagari.ttf", 42, weight=600)
     f_u = base.load_font("Inter-Variable.ttf", 36, weight=700)
-    _pill(d, SERIES_BADGE, f_k, W // 2, 575, 66, (14, 16, 32, 225), (*acc, 210), (*acc, 255), pad=34)
-    ny = base.draw_centered_text(d, vis_lagna(ep["title_hi"]), 700, f_t, (255, 250, 238, 255), max_w=820, line_gap=18)
+    _pill(d, SERIES_BADGE, f_k, W // 2, 575, 66, (14, 16, 32, 232), (*acc, 220), (*acc, 255), pad=34)
+    title_clean = vis_lagna(ep["title_hi"])
+    tsize = 88
+    while True:
+        f_t = base.load_font("NotoSerifDevanagari.ttf", tsize, weight=800)
+        if len(base.wrap_text(d, title_clean, f_t, 820)) <= 2 or tsize <= 64:
+            break
+        tsize -= 4
+    ny = base.draw_centered_text(d, title_clean, 700, f_t, (255, 250, 238, 255), max_w=820, line_gap=18)
     ny = base.draw_centered_text(d, vis_lagna(ep["subtitle_hi"]), ny + 22, f_s, (*acc, 250), max_w=800, line_gap=14)
     d.line((340, ny + 28, 740, ny + 28), fill=(*acc, 190), width=3)
     uy = min(1230, max(ny + 64, 1160))

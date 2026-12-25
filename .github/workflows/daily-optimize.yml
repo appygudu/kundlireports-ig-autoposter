@@ -45,6 +45,8 @@ jobs:
               --state-out /tmp/opt-dryrun/performance_state.json \
               --log-out /tmp/opt-dryrun/improvement_log.md
             python3 scripts/validate_data_hi.py --state /tmp/opt-dryrun/performance_state.json
+            python3 scripts/validate_deepdive.py
+            python3 scripts/validate_english_deepdive.py
             echo "----- dry-run improvement log preview -----"
             cat /tmp/opt-dryrun/improvement_log.md
             echo "-------------------------------------------"
@@ -53,6 +55,8 @@ jobs:
             python3 scripts/collect_insights.py
             python3 scripts/optimize_pipeline.py
             python3 scripts/validate_data_hi.py
+            python3 scripts/validate_deepdive.py
+            python3 scripts/validate_english_deepdive.py
           fi
 
       - name: Commit & push analytics/ updates

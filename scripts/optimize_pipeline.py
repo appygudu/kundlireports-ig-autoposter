@@ -100,6 +100,7 @@ def compute_reel_raw_score(reel: dict, now_utc: dt.datetime) -> dict:
         "file": reel.get("file", ""),
         "day": reel.get("day"),
         "episode_id": reel.get("episode_id"),
+        "series": reel.get("series") or reel.get("source") or "legacy",
         "source": reel.get("source", ""),
         "cluster": reel.get("cluster") or module_to_cluster(reel.get("module", "")),
         "module": reel.get("module", ""),
@@ -292,9 +293,16 @@ def update_improvement_log(log_path: str, today_utc: str, summary: dict):
         if br else "None yet"
     )
     na = summary["next_arms"]
+    sb = summary.get("series_breakdown") or {}
+    sb_parts = [
+        f"`{s}`: {v['count']} reels (likes={v['total_likes']}, comments={v['total_comments']}, saves={v['total_saved']}, shares={v['total_shares']})"
+        for s, v in sb.items()
+    ]
+    sb_line = " | ".join(sb_parts) if sb_parts else "None yet"
     block = (
         f"## {today_utc} (UTC)\n"
         f"- **Reels analyzed:** {summary['reels_analyzed']} ({summary['reels_with_metrics']} with live IG metrics)\n"
+        f"- **Series breakdown:** {sb_line}\n"
         f"- **Top performer:** {top_str}\n"
         f"- **Lowest performer:** {bot_str}\n"
         f"- **Leading curriculum cluster:** `{summary['top_cluster']}` (weight `{summary['top_cluster_weight']:.2%}`)\n"
@@ -383,6 +391,28 @@ def main():
     next_arms = upcoming_arms.get(str(next_day), dict(DEFAULT_ARMS, explore_slot=False))
     top_cluster = max(CLUSTER_ORDER, key=lambda c: bandits["cluster"][c]["weight"])
 
+    series_breakdown = {}
+    for r in scored:
+        s = r.get("series") or "legacy"
+        b = series_breakdown.setdefault(s, {
+            "count": 0, "with_metrics": 0, "total_views": 0, "total_reach": 0,
+            "total_likes": 0, "total_comments": 0, "total_saved": 0, "total_shares": 0,
+            "avg_score": 0.0, "_score_sum": 0.0,
+        })
+        b["count"] += 1
+        if r["has_data"]:
+            b["with_metrics"] += 1
+            b["_score_sum"] += r["score"]
+        b["total_views"] += r["views"]
+        b["total_reach"] += r["reach"]
+        b["total_likes"] += r["likes"]
+        b["total_comments"] += r["comments"]
+        b["total_saved"] += r["saved"]
+        b["total_shares"] += r["shares"]
+    for s, b in series_breakdown.items():
+        b["avg_score"] = round(b["_score_sum"] / b["with_metrics"], 2) if b["with_metrics"] else 0.0
+        del b["_score_sum"]
+
     state = {
         "schema_version": 1,
         "updated_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -395,6 +425,7 @@ def main():
         "summary": {
             "reels_analyzed": len(scored),
             "reels_with_metrics": len(with_metrics),
+            "series_breakdown": series_breakdown,
             "top_cluster": top_cluster,
             "top_cluster_weight": bandits["cluster"][top_cluster]["weight"],
             "next_day": next_day,

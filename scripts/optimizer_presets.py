@@ -11,6 +11,7 @@ LAGN_TTS = "लग्" + ZWNJ + "न"
 FORBIDDEN_TERMS = [
     "apoorva", "sharma", "appyguru", "uber", "junglee",
     "adfactors", "krishnomics", "certified", "10,000+", "lakh", "million",
+    "kundlireports.com/hi",
 ]
 
 # 10 canonical curriculum clusters covering all Days 11-365
@@ -109,71 +110,67 @@ VISUAL_PRESETS = {
     },
 }
 
-# --- Dimension 3: Instagram Caption Styles ---
+# --- Dimension 3: Instagram Caption Styles (all include Comment + Save + Share triggers) ---
 CAPTION_STYLES = {
     "story_bullets": {
         "label": "Story Hook + Bullet Takeaways",
         "header_icon": "📌",
-        "prompt_line": "",
+        "prompt_line": "💬 अपना लग्न या राशि नीचे कमेंट करें 👇 • 🔖 इसे सेव करें और अपने करीबियों के साथ शेयर करें 📲",
     },
     "question_led": {
         "label": "Question-Led Engagement",
         "header_icon": "❓",
-        "prompt_line": "💬 कमेंट में बताएं — क्या आपकी कुंडली में यह स्थिति बन रही है?",
+        "prompt_line": "💬 कमेंट में बताएं — क्या आपकी कुंडली में यह योग है? 👇 • 🔖 सेव करें और किसी एक दोस्त को शेयर करें 📲",
     },
     "save_checklist": {
         "label": "Saveable Checklist Format",
         "header_icon": "🔖",
-        "prompt_line": "🔖 अपनी कुंडली मिलाते समय काम आने के लिए इस रील को सेव करें।",
+        "prompt_line": "🔖 कुंडली मिलाते समय काम आने के लिए इसे अभी सेव करें, परिवार को शेयर करें 📲 और अपनी राशि कमेंट करें 👇",
     },
     "deep_breakdown": {
         "label": "Structured Vedic Breakdown",
         "header_icon": "🪐",
-        "prompt_line": "✨ गहरा वैदिक विश्लेषण — नीचे मुख्य सूत्र पढ़ें:",
+        "prompt_line": "✨ मुख्य वैदिक सूत्र पढ़ें — 💬 अपना मूलांक या लग्न कमेंट करें 👇 • 🔖 सेव और शेयर करें 📲",
     },
 }
 
-# --- Dimension 4: CTA Variants (pure Devanagari TTS + natural kundlireports.com IG CTA) ---
+# --- Dimension 4: CTA Variants (pure Devanagari TTS + clean kundlireports.com IG CTA) ---
 CTA_VARIANTS = {
     "free_kundli": {
         "label": "Free Kundli Direct CTA",
         "tts_line": "अपनी जन्म कुंडली में यह स्थिति आज ही कुंडली रिपोर्ट्स डॉट कॉम पर निशुल्क देखें।",
-        "ig_line": "👉 मुफ्त जन्म कुंडली और विस्तृत रिपोर्ट: https://kundlireports.com/",
+        "ig_line": "👉 मुफ्त जन्म कुंडली और विस्तृत रिपोर्ट: https://kundlireports.com (लिंक बायो में)",
     },
     "save_and_check": {
         "label": "Save + Check Kundli CTA",
         "tts_line": "इस जानकारी को सेव करें और अपनी पूरी जन्म कुंडली कुंडली रिपोर्ट्स डॉट कॉम पर निशुल्क जांचें।",
-        "ig_line": "🔖 इस रील को सेव करें और अपनी कुंडली निशुल्क देखें: https://kundlireports.com/",
+        "ig_line": "🔖 इस रील को सेव करें और अपनी कुंडली निशुल्क देखें: https://kundlireports.com",
     },
     "share_family": {
         "label": "Share + Full Report CTA",
         "tts_line": "इसे अपने परिवार के साथ साझा करें और सटीक वैदिक रिपोर्ट कुंडली रिपोर्ट्स डॉट कॉम पर प्राप्त करें।",
-        "ig_line": "📲 परिवार के साथ शेयर करें और अपनी वैदिक रिपोर्ट देखें: https://kundlireports.com/",
+        "ig_line": "📲 परिवार के साथ शेयर करें और अपनी वैदिक रिपोर्ट देखें: https://kundlireports.com",
     },
     "dasha_focus": {
         "label": "Dasha & Planet Strength CTA",
         "tts_line": "अपनी वर्तमान महादशा और ग्रह बल की सटीक गणना आज ही कुंडली रिपोर्ट्स डॉट कॉम पर देखें।",
-        "ig_line": "⏳ अपनी महादशा, नवमांश और ग्रह बल जानें: https://kundlireports.com/",
+        "ig_line": "⏳ अपनी महादशा, नवमांश और ग्रह बल जानें: https://kundlireports.com",
     },
 }
 
-# --- Dimension 5: Hashtag Sets ---
+# --- Dimension 5: Hashtag Sets (tight 5-tag niche strategy for 2025/2026 Reels discovery) ---
 HASHTAG_SETS = {
     "vedic_core": [
-        "#वैदिकज्योतिष", "#कुंडली", "#ज्योतिषशास्त्र",
-        "#KundliReports", "#VedicAstrology", "#Jyotish", "#HindiAstrology",
+        "#वैदिकज्योतिष", "#कुंडली", "#KundliReports", "#VedicAstrology", "#Jyotish",
     ],
     "kundli_discovery": [
-        "#जन्मकुंडली", "#कुंडलीविश्लेषण", "#ग्रहयोग",
-        "#KundliReports", "#Kundli", "#AstrologyHindi", "#JyotishShastra",
+        "#जन्मकुंडली", "#ग्रहयोग", "#KundliReports", "#Kundli", "#AstrologyHindi",
     ],
     "planetary_depth": [
-        "#नवग्रह", "#राशिफल", "#दशाफल",
-        "#KundliReports", "#VedicJyotish", "#IndianAstrology", "#AstrologyReels",
+        "#नवग्रह", "#दशाफल", "#KundliReports", "#VedicJyotish", "#AstrologyReels",
     ],
     "spiritual_growth": [
-        "#वैदिकज्ञान", "#भाग्ययोग", "#ग्रहदशा",
-        "#KundliReports", "#VedicWisdom", "#JyotishGyan", "#HindiReels",
+        "#वैदिकज्ञान", "#ग्रहदशा", "#KundliReports", "#VedicWisdom", "#JyotishShastra",
     ],
 }
 
