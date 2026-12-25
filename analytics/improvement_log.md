@@ -31,3 +31,12 @@
 - **Leading curriculum cluster:** `12 Bhavas (Houses)` (weight `10.00%`)
 - **Next adaptive render (Day 11 -> Episode 11: प्रथम भाव: जीवन की नींव):** hook=`myth_buster`, visual=`fast_kinetic`, caption=`deep_breakdown`, cta=`dasha_focus`, hashtags=`spiritual_growth` (explore_slot=`False`)
 - **Coverage invariant:** 355/355 Days 11-365 verified unique (Days 1-10 pre-recorded release untouched).
+
+## 2026-12-25 (UTC)
+- **Reels analyzed:** 12 (8 with live IG metrics)
+- **Series breakdown:** `deepdive_hi`: 1 reels (likes=1, comments=0, saves=0, shares=0) | `prerecorded_hi`: 6 reels (likes=10, comments=0, saves=0, shares=0) | `legacy`: 5 reels (likes=7, comments=0, saves=0, shares=0)
+- **Top performer:** `hindi-vfx-dec19-28-day-05.json` (score `95.0`, views=0, reach=0, saves=0, shares=0)
+- **Lowest performer:** `day-006.json` (score `20.0`, views=0, reach=0)
+- **Leading curriculum cluster:** `12 Bhavas (Houses)` (weight `10.00%`)
+- **Next adaptive render (Day 11 -> Episode 11: प्रथम भाव: जीवन की नींव):** hook=`direct_curiosity`, visual=`fast_kinetic`, caption=`deep_breakdown`, cta=`free_kundli`, hashtags=`vedic_core` (explore_slot=`False`)
+- **Coverage invariant:** 355/355 Days 11-365 verified unique (Days 1-10 pre-recorded release untouched).
