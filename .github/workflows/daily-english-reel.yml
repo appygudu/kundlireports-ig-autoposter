@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  START_DATE: '2026-12-26'   # Day 1 (IST) -> Day 365 = 2027-12-25
+  START_DATE: '2026-12-25'   # Synced with Hindi Deep-Dive: Day 1 = 2026-12-25 -> Day 365 = 2027-12-24
   TOTAL_DAYS: '365'
 
 jobs:
