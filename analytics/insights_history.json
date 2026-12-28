@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-27T18:11:48Z",
+  "updated_at_utc": "2026-12-28T22:52:21Z",
   "reels": {
     "17979293922173009": {
       "media_id": "17979293922173009",
@@ -169,6 +169,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AOw3O9SAcp_1c70a3l62qTx\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ANgijpzC-mK5VAq3c9KXuUt\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 2,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AU6l4hUz38qe8o1uUTN2vUI\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AczurXpAfvE4_c10N47e00H\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aj9ui9vDysPQkvOH3Lmoyiz\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ABi3tIm8Vu6XcVbiSqs36Gd\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AOnYs3FvHBW1vyUEI4CTYBs\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1itcrhZ0t4tXe_P67qu96V\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aj4S6nTSfj0pyyZiH-ZsrWY\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ajgxj74xS8cBruSdiXCcmjk\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ao-Z5z8zFDJVkmDL0MW75S1\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aq4Th7fOPuwLeq-FFDg23Pf\"}}"
+          }
         }
       ],
       "file": "day-002.json",
@@ -190,7 +214,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z",
+      "last_fetched_utc": "2026-12-28T22:52:21Z",
       "series": "legacy"
     },
     "17998892910025578": {
@@ -360,6 +384,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A4lylRTJGeJh9Uf7xqfvosz\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AP3ctbtQvf3pfqBb6uXhSnL\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 2,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AJy1Ys_0WFHP8Ky8bIpwb2n\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUiKk9_j271PIWZNzIyxV9h\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AbN_Ag_PqX0CaMEsoeI-SDF\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUIhqxxz7XtMJO07mfxXnhc\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AC7bx7r6HAtss7T684jI3YT\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A4_j4X5YdBsCq4fbHfuqQH8\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AQzvXGPKee2ONZS9NkW8wav\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzEVlJ7p4_-6uA58qr4cAqI\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AcY83-n4tY92UWhYzr0I4Rd\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Al9tnZOofAvroMzfIy8rjvc\"}}"
+          }
         }
       ],
       "file": "day-004.json",
@@ -381,7 +429,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z",
+      "last_fetched_utc": "2026-12-28T22:52:21Z",
       "series": "legacy"
     },
     "17884928247548960": {
@@ -551,6 +599,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Alhj4ZaWphkQxpwKwd5Pa9k\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AEA1hL6wuooSdwD3ytr7Onm\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 2,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AnzSTQFRaY5ukTo-XxEkjEk\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATxGQ8rmZkEnkLDZHl87lcG\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ad28vqEu3TuzaG_hgsOY7T8\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ag1XjRFU92tZf8wcl5S89s6\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AOE0mHscij9u_z5nSWxdXmj\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A0USzPkeDb153Lh2coAmua1\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AQl1Rk-vGFsrNvv9oKq8r_g\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A8IV_h9lRgOP7EssPEzcwTg\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AZImeFjk5vbJl7aZ8oTunE2\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ABx3ny3IE9t_0eEGoMUaosG\"}}"
+          }
         }
       ],
       "file": "day-005.json",
@@ -572,7 +644,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z",
+      "last_fetched_utc": "2026-12-28T22:52:21Z",
       "series": "legacy"
     },
     "17933956197426586": {
@@ -742,6 +814,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aqi6poWSEDcDl9h22xqXZnI\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AGfMXFvFsmweXvFhvmRWefK\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 1,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A51xviMUHMV5VksN9a0WIdy\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzK5pNIVq6zBOExgxWQY_hs\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AI5HgkewW2zY9VUr4FRy4Ph\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A5XmKM3RSxf92XlG4RI5ntH\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AVTPft5E5uIknE5HX5DJ_B8\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ApbIiyLiheCnqdIrNKnXpbj\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ayj1ana0nmQ4LTOmkRfQPnY\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AwIHsexuogWgzL69m376k4D\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AjXGBKjt-CqHIzhezZ_Gdfq\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AxBCWmFGwKY8apKP-LDLaSY\"}}"
+          }
         }
       ],
       "file": "day-006.json",
@@ -763,7 +859,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z",
+      "last_fetched_utc": "2026-12-28T22:52:21Z",
       "series": "legacy"
     },
     "18224009152349446": {
@@ -933,6 +1029,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AILqFZ6PzYZVR9DrGu6tlPB\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AtACHe-f7AbipPoHYsLM2Cn\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 0,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ADtZ07lgAoQuweubpu_2Jf7\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ADQd8wzV7Jve_xUI3UtZNJx\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AH-xuZEpb67xWGNYzTWhhbj\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1N-5Ugel4vGAW887YMQmqC\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATEKTcYUN2rdpJh_m_Cu9_u\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASR39avDI5faKxABlrONgEM\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AG1aq53E5dr3IHnKNspTxJk\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AZ3J4U1FEda15Eb3GNfD-JH\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A3eSqJlBwak5TkQpbKOrpCv\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AGppBHMqKF-_sG-N1ZONLkf\"}}"
+          }
         }
       ],
       "file": "day-007.json",
@@ -954,7 +1074,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z",
+      "last_fetched_utc": "2026-12-28T22:52:21Z",
       "series": "legacy"
     },
     "18108096275422528": {
@@ -1124,6 +1244,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AsIOq0bvV3CaLiBuHpuQlY7\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A_FpfJQETbvx0BSJXyfiok0\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 4,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AFxenu16WXpnDu6tGlqZ71H\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AlDJ5YDfVMEPl0m-kWtefUZ\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AnJgiULpuwVoJ9rlz3rFFUF\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A4x91lvoPDpV2q4Wv-Somp4\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A6OZ29c1bJqiMs7_WsYkzoY\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AKElASRzZFQbKdfl6_0sCwQ\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AScqWNyndQtoP_4yfuPrnR1\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ARzajdxae-S3o7mZfxg5Tq-\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUoEIxSHenMB81jZDkrxDt1\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AKb5JVupyDnUp71OJilTwiO\"}}"
+          }
         }
       ],
       "file": "hindi-vfx-dec19-28-day-01.json",
@@ -1145,7 +1289,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z",
+      "last_fetched_utc": "2026-12-28T22:52:21Z",
       "series": "prerecorded_hi"
     },
     "18169002184503746": {
@@ -1315,6 +1459,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATqviBvLag9L_wNNPlR-DtD\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AhWjlgMkYq8PdSbSC2ZVD8U\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 3,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A6K_qju6_jjbxwnFk-5S6dZ\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1TZEy3HBZcc4aCSJMXvCCe\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AVkuaCy-PNuo8kM0yQ-QuQF\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"APPRkMcY0Ed3xBCFbNkuIH3\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AljxVbau-M1ObnBZxf7CUYO\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AEQqQ3GhP7eL_3rHPDclmSy\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A0hsbLMLIo4Kb1hSEEkxv9C\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AZR6gK4ZzIPArPJDfWyt5zi\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AB4a8DK3xsFFGzRCXrUN0OO\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aj7Y0QXTl2Z9NNfNvYhzyxu\"}}"
+          }
         }
       ],
       "file": "hindi-vfx-dec19-28-day-02.json",
@@ -1336,7 +1504,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z",
+      "last_fetched_utc": "2026-12-28T22:52:21Z",
       "series": "prerecorded_hi"
     },
     "18172073770489203": {
@@ -1482,6 +1650,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AOi7dODXz2u-ZaJY4m3uOBM\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AabrXjnGAKUY9RnnHjltmQu\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 0,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUUiJG0cVZmej8Tyw7lND6I\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASdVIxSyeMDhNZy460qqiiP\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AtD8LnA4y_plo9ZpN0IFjx2\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATO9Sl957RRYxLymhAtOqKm\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWzQ0b4uVGLW-pPPgw9K74_\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AbhuWbYyb9UX9df8wkWWM_V\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ACNALqpzAhW-NNoWUv3Y5Xw\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aqoql8cD1zzgWy4bK4oyawj\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AGnG8OUrCdukwzg98bScCGQ\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ALPAqosc0eKq-PQ2trxi4BF\"}}"
+          }
         }
       ],
       "file": "hindi-vfx-dec19-28-day-04.json",
@@ -1503,7 +1695,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z",
+      "last_fetched_utc": "2026-12-28T22:52:21Z",
       "series": "prerecorded_hi"
     },
     "17992015455093986": {
@@ -1625,6 +1817,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aun9XKovmWugsgIYe6LH-u9\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASWK6nqD9Q2ZwQZNpweDJzJ\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 3,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AwHQUgAt7BDmI41RieTmpuI\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ar-NEWEYAoEqruspuv8i_jv\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Al1pnJZcnsYlBPkK-5hs9lS\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"An1Q-01Jsq5m7jyVhIaeaZ5\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AsPASgfyPpBwh-SX3IYalRa\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AGO-guaw2O803tpXz9UHUBR\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AsYeiERMvPDqEe2D04b94Tw\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A43dT-rboZtp9Jl2hSNA1c9\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AepZpNVL8LS76P7Ph9KD7bW\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AgR5djNssf4ru13Otf01Ry1\"}}"
+          }
         }
       ],
       "file": "hindi-vfx-dec19-28-day-05.json",
@@ -1646,7 +1862,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z",
+      "last_fetched_utc": "2026-12-28T22:52:21Z",
       "series": "prerecorded_hi"
     },
     "18125625164065655": {
@@ -1744,6 +1960,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AF6WaUFwLXSTkErqj_EMSMj\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ALEqi8A5TipALF2GrrPICG2\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 0,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"At7nRAk_2kBgLeNzOd9Nu6R\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AuNItb3T4t24Ou4vfuZqIUT\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1_aqxoqYB-gsfvQ9k8d6Mh\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AMjck7_64zWrNKs3pEXRrQd\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AdBaBpB2iO6eYSe16dRBY-A\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A9UxxvQVRYK27ABHfu7ghid\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A3g_yJJODLShQIeOcsrRXw_\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AlMAxL94dB1ZiQSYn-qPFFl\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AA-g_N7rZw11unVBP2uB_gg\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzaDuT93dfqt-MSMyHC-Js6\"}}"
+          }
         }
       ],
       "file": "hindi-vfx-dec19-28-day-06.json",
@@ -1765,7 +2005,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z",
+      "last_fetched_utc": "2026-12-28T22:52:21Z",
       "series": "prerecorded_hi"
     },
     "18191120248420860": {
@@ -1839,6 +2079,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AuQ_plUJ8Uv6NJpi7epiLg5\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A4vKjGG_xjgZbRVWtMoYgIM\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 1,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ACGPELxJJlpfOx3-M7fscjT\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUia4vXUcgpCDxU0b6TCEoT\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Acd4-OJUn6WO8lWZRKqQgVa\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AP19M2QHCqS9xDCF_F_K80v\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1TCRwi6r36zUeYID0rMBbd\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AlBoyQrkYejjCUwQK1PTbmi\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A8XVhryySVIdrm4AqGCKhZw\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"An_ZEjZEOXaXvp4xiwpn6CF\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AwJ6Mj1NYwXcKV1fRWc_bSd\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AXhk2c-ZUSv9yVOxkgq6gTF\"}}"
+          }
         }
       ],
       "file": "deepdive/deepdive-day-001.json",
@@ -1861,7 +2125,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z"
+      "last_fetched_utc": "2026-12-28T22:52:21Z"
     },
     "18140818159664405": {
       "media_id": "18140818159664405",
@@ -1934,6 +2198,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ArLkF8J8JFsDFfb6LtJJkxi\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A3VN2T_hhavo8dhJYOUTfzG\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 0,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aa8OfqeTbb3CADbW6RsTJ25\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AswqOjjCYI77WeV6Lfxw1fV\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ApGLA5Y1s9E-9NG0tHtSNeO\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AeG2zG3ythfUvmV_s9KpZXt\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A72nUG6j3C1J1CLXMWxF6yC\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AjmTqf5qeeG4xwB89CldekK\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AI15mBlvl-5zH676sZ8-BhD\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AM2u7GXAjFN4hDZ9aQWLL_-\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ARjq9JX9pto-D7ckw-z3mkJ\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A4pthUIfRjWT-PLKiLx8vp9\"}}"
+          }
         }
       ],
       "file": "hindi-vfx-dec19-28-day-07.json",
@@ -1956,7 +2244,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z"
+      "last_fetched_utc": "2026-12-28T22:52:21Z"
     },
     "18136442557694328": {
       "media_id": "18136442557694328",
@@ -2005,6 +2293,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AZmZEGA-OnsV7Eq24g6eHO1\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASllX0mFeCH-LoqIJnPWr4y\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 0,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AXFhgrEacb-hoLfvZE-BA71\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ABPFSRs3ue8pKy-ym5H1Gbb\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AbtLBkCQcAevWL_itGSLR9n\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aqlqj2JPMEBtblHGYxEPHjq\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AuJkmmJM53RSQ-UoQ4RqLYz\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AoN11qQmjg_n783af0I43Ys\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AJ2rxVnnnTP2q2NLPez5Obb\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AlTSggDxWS1WAiI58Po-G5f\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ARY_7gwBM5FestDddbufao3\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A_qZ9JMs5syAaRo3E2DLyTT\"}}"
+          }
         }
       ],
       "file": "deepdive/deepdive-day-002.json",
@@ -2027,7 +2339,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z"
+      "last_fetched_utc": "2026-12-28T22:52:21Z"
     },
     "18403577101201000": {
       "media_id": "18403577101201000",
@@ -2076,6 +2388,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AmXTZWfF3fds_JvLp8fgAzR\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A_2orljJ5-OB5m1JG0oXenb\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 0,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AyF-vzD73q5sy8DQCUVbB0C\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASj4cN8l47Yg_WOaRpi-k3m\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AYDaktLthTb1ua-HtMvbsfO\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A79N4NhWbRo12_m2L4oz1gA\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AjMJ-AnUFYTKGC-lALnLTW8\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ABXJMbFVndwWyAfz70onXW5\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A6Oxc7fFdAgcc0vCPcjGbP7\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AFIAJC4pUS1ivv5h9Qi-d6X\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A80uNNmRxbUemlUdG8QTnPB\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AJ8QVeS8vSE-UoErn23m-Ev\"}}"
+          }
         }
       ],
       "file": "english/en-day-001.json",
@@ -2098,7 +2434,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z"
+      "last_fetched_utc": "2026-12-28T22:52:21Z"
     },
     "18061107710812619": {
       "media_id": "18061107710812619",
@@ -2147,6 +2483,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzsB5i4pDCs4ESARI887iJz\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AkV4RlJV8aBI746iZXV_59y\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 0,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AC49XpBhcb8z6JMSesMLIb5\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Af3LHjmiWf_wUDStKrOYLHV\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AFw4tTzeCpTInTW-_wKNnEH\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AgFRLz33kxTmQqnNIcK6pac\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A3d7IC6I_3VvFg3HfRQKVS9\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ao1J6McQX2AZe1CcuiPlb8X\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ArvBExzlRxTQf8wRSYLHUg1\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ac5XpDNPOynGdiX5PRHsyDw\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A-6lFDxm_1RxFGtIOzDdOQ2\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUIFCVp2KN8rRpXyEkShL8Y\"}}"
+          }
         }
       ],
       "file": "hindi-vfx-dec19-28-day-08.json",
@@ -2169,7 +2529,7 @@
         "likes": 0,
         "comments": 0
       },
-      "last_fetched_utc": "2026-12-27T18:11:48Z"
+      "last_fetched_utc": "2026-12-28T22:52:21Z"
     },
     "17982632237935370": {
       "media_id": "17982632237935370",
@@ -2194,6 +2554,30 @@
             "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1hb-Vi5yl2PB9yn3Z18_2g\"}}",
             "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"As_xjOkmgI6TqURjT_N1pJX\"}}"
           }
+        },
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 1,
+            "comments": 0
+          },
+          "deltas": {
+            "likes": 0,
+            "comments": 0
+          },
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzGJjyAqBcZoNoIovRglQXL\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AxK1VdIW9x5uf32x1js8Znh\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A0rqZkPCWFO6k-M8A8KbzjD\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AiKBKLWZqU7SiO47d34Eq4L\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A0RI4lQmMmRgZjuURPGcUj0\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUF3V3_fh21dLvLcRc6nEy3\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AGbRyL6Z9dbpAdVwW7uLeJB\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A4qhJNnMjlfuEbH6_A3BTBg\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AmvFrIVmIjifZ23lSYDf-GP\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aq7KxUmTkS1s7V984HPE0XN\"}}"
+          }
         }
       ],
       "file": "english/en-day-003.json",
@@ -2212,10 +2596,145 @@
         "likes": 1,
         "comments": 0
       },
+      "latest_deltas": {
+        "likes": 0,
+        "comments": 0
+      },
+      "last_fetched_utc": "2026-12-28T22:52:21Z"
+    },
+    "17922308448493857": {
+      "media_id": "17922308448493857",
+      "snapshots": [
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 0,
+            "comments": 0
+          },
+          "deltas": {},
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A79OzeGjuVfXz4fLXIQFLrL\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AVQ7XHYDRqlEA0vN4XJCv8A\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AT7tc-WK1v4j7Thpsjgk9Og\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AbxuYx2BJW7Ia5kPgMZ-w6G\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A0GH6Xo14c4Be1-heprDs75\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AQ04S-TTvJF0qNWKzf3wPSI\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AEapkAudFjDnaNyjzOe-BWH\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUCX1cyZyV0y6PBbDOQyRGX\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A_2GflGY5SV0Rd-23LkFUYF\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AZy5DVbgTW6x8TGotst0IOW\"}}"
+          }
+        }
+      ],
+      "file": "deepdive/deepdive-day-004.json",
+      "permalink": "https://www.instagram.com/reel/DhfvwI6KyS0/",
+      "posted_at_utc": "2026-12-28T14:45:45Z",
+      "day": 4,
+      "episode_id": 4,
+      "series": "deepdive_hi",
+      "source": "deepdive",
+      "batch": "",
+      "module": "nakshatra",
+      "cluster": "Other",
+      "title_hi": "अश्विनी नक्षत्र",
+      "arms": {},
+      "latest_metrics": {
+        "likes": 0,
+        "comments": 0
+      },
       "latest_deltas": {},
-      "last_fetched_utc": "2026-12-27T18:11:48Z"
+      "last_fetched_utc": "2026-12-28T22:52:21Z"
+    },
+    "18496459003115601": {
+      "media_id": "18496459003115601",
+      "snapshots": [
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 1,
+            "comments": 0
+          },
+          "deltas": {},
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AhXT0IeihD53Hm-vfLYKW9F\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ADwtYZe92OMF3BWn3VM-wtL\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzUSIBcTqHmopVJy57XKcsc\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A4SYdpAeU_tVWMX5rhQIcjU\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ABCjGBWHAmAfr_qiE4qDkUW\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AIH6DMuvzERvVQxCgrSfKZf\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AOW1wjtx5L6AsfVskP6R7C8\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AOsGt7Um9o4mh0exDcJL8Gx\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AmF2u1SDiYVAbRaW0G5t6Kj\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Au8in4oiaYJgxvEum2QnmeN\"}}"
+          }
+        }
+      ],
+      "file": "english/en-day-005.json",
+      "permalink": "https://www.instagram.com/reel/DhgWbFPhVcG/",
+      "posted_at_utc": "2026-12-28T20:23:44Z",
+      "day": 5,
+      "episode_id": 5,
+      "series": "english_deepdive",
+      "source": "english_deepdive",
+      "batch": "",
+      "module": "planet_house",
+      "cluster": "Other",
+      "title_hi": "Sun in the 3rd House",
+      "arms": {},
+      "latest_metrics": {
+        "likes": 1,
+        "comments": 0
+      },
+      "latest_deltas": {},
+      "last_fetched_utc": "2026-12-28T22:52:21Z"
+    },
+    "17982501900154490": {
+      "media_id": "17982501900154490",
+      "snapshots": [
+        {
+          "date_utc": "2026-12-28",
+          "fetched_at_utc": "2026-12-28T22:52:21Z",
+          "metrics": {
+            "likes": 0,
+            "comments": 0
+          },
+          "deltas": {},
+          "skipped_metrics": {
+            "views": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AMsn6npQPbDcsgDs8LojJkk\"}}",
+            "plays": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ADVOSC0ivyjdaABwInqzQJf\"}}",
+            "reach": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AlGD-cL61lNypkX029Qe5jG\"}}",
+            "likes": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AkWR4IlcZFsUMwxvpWj73pq\"}}",
+            "comments": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AgGxgs-iy05MgycmFMYaVq3\"}}",
+            "shares": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AeqJvrYUJrsOzXY0JJPqZwP\"}}",
+            "saved": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AW87JpSz_v1oTetMExrTyzH\"}}",
+            "total_interactions": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AOkMsv6xe6gyDTHBfhPFcTC\"}}",
+            "ig_reels_avg_watch_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ANmZ-9ZtMc5JOlVofQ8GVB3\"}}",
+            "ig_reels_video_view_total_time": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AIXe-YoKd9m9Yjci-tuOhgH\"}}"
+          }
+        }
+      ],
+      "file": "hindi-vfx-dec19-28-day-10.json",
+      "permalink": "https://www.instagram.com/reel/DhdlHVhAhhu/",
+      "posted_at_utc": "2026-12-27T18:33:29Z",
+      "day": 10,
+      "episode_id": 10,
+      "series": "prerecorded_hi",
+      "source": "prerecorded_release",
+      "batch": "hindi-vfx-dec19-28",
+      "module": "Pre-recorded 4D-VFX Launch Batch",
+      "cluster": "Other",
+      "title_hi": "नए साल की वैदिक तैयारी",
+      "arms": {},
+      "latest_metrics": {
+        "likes": 0,
+        "comments": 0
+      },
+      "latest_deltas": {},
+      "last_fetched_utc": "2026-12-28T22:52:21Z"
     }
   },
-  "total_reels_tracked": 16,
-  "last_fetch_count": 16
+  "total_reels_tracked": 19,
+  "last_fetch_count": 19
 }
