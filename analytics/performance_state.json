@@ -1,37 +1,37 @@
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-29T20:18:15Z",
-  "date_utc": "2026-12-29",
+  "updated_at_utc": "2026-12-30T19:51:57Z",
+  "date_utc": "2026-12-30",
   "config": {
     "exploration_floor": 0.2,
     "rolling_window": 30,
     "recency_decay": 0.94
   },
   "summary": {
-    "reels_analyzed": 21,
-    "reels_with_metrics": 12,
+    "reels_analyzed": 23,
+    "reels_with_metrics": 14,
     "series_breakdown": {
       "deepdive_hi": {
-        "count": 4,
+        "count": 5,
+        "with_metrics": 3,
+        "total_views": 0,
+        "total_reach": 0,
+        "total_likes": 4,
+        "total_comments": 0,
+        "total_saved": 0,
+        "total_shares": 0,
+        "avg_score": 63.48
+      },
+      "daily_hi": {
+        "count": 2,
         "with_metrics": 2,
         "total_views": 0,
         "total_reach": 0,
-        "total_likes": 3,
+        "total_likes": 5,
         "total_comments": 0,
         "total_saved": 0,
         "total_shares": 0,
-        "avg_score": 59.7
-      },
-      "daily_hi": {
-        "count": 1,
-        "with_metrics": 1,
-        "total_views": 0,
-        "total_reach": 0,
-        "total_likes": 3,
-        "total_comments": 0,
-        "total_saved": 0,
-        "total_shares": 0,
-        "avg_score": 95.0
+        "avg_score": 93.87
       },
       "english_deepdive": {
         "count": 3,
@@ -42,7 +42,7 @@
         "total_comments": 0,
         "total_saved": 0,
         "total_shares": 0,
-        "avg_score": 43.23
+        "avg_score": 41.23
       },
       "prerecorded_hi": {
         "count": 8,
@@ -53,7 +53,7 @@
         "total_comments": 0,
         "total_saved": 0,
         "total_shares": 0,
-        "avg_score": 49.3
+        "avg_score": 56.79
       },
       "legacy": {
         "count": 5,
@@ -64,106 +64,106 @@
         "total_comments": 0,
         "total_saved": 0,
         "total_shares": 0,
-        "avg_score": 27.14
+        "avg_score": 29.2
       }
     },
     "top_cluster": "12 Bhavas (Houses)",
-    "top_cluster_weight": 0.2269,
-    "next_day": 12,
-    "next_episode_id": 12,
-    "next_title_hi": "द्वितीय भाव: धन और वाणी",
+    "top_cluster_weight": 0.2827,
+    "next_day": 13,
+    "next_episode_id": 13,
+    "next_title_hi": "तृतीय भाव: पराक्रम और साहस",
     "next_arms": {
-      "hook_style": "deep_secret",
+      "hook_style": "direct_curiosity",
       "visual_preset": "meditative_deep",
       "caption_style": "save_checklist",
-      "cta_variant": "dasha_focus",
-      "hashtag_set": "vedic_core"
+      "cta_variant": "free_kundli",
+      "hashtag_set": "spiritual_growth"
     },
     "next_is_explore": false,
-    "posted_render_hi_count": 1,
-    "upcoming_render_hi_count": 354
+    "posted_render_hi_count": 2,
+    "upcoming_render_hi_count": 353
   },
   "bandits": {
     "cluster": {
       "12 Bhavas (Houses)": {
-        "pulls": 1,
-        "weighted_pulls": 1.0,
-        "weighted_sum": 95.0,
-        "mean_score": 68.0,
-        "ucb_score": 78.38,
-        "weight": 0.2269
+        "pulls": 2,
+        "weighted_pulls": 1.94,
+        "weighted_sum": 182.03,
+        "mean_score": 74.72,
+        "ucb_score": 84.23,
+        "weight": 0.2827
       },
       "9 Grahas (Planets)": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.0859
+        "ucb_score": 66.48,
+        "weight": 0.0797
       },
       "Planet in House (108)": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.0859
+        "ucb_score": 66.48,
+        "weight": 0.0797
       },
       "27 Nakshatras": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.0859
+        "ucb_score": 66.48,
+        "weight": 0.0797
       },
       "12 Lagnas (Ascendants)": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.0859
+        "ucb_score": 66.48,
+        "weight": 0.0797
       },
       "40 Major Yogas & Doshas": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.0859
+        "ucb_score": 66.48,
+        "weight": 0.0797
       },
       "Mahadasha & Antardasha": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.0859
+        "ucb_score": 66.48,
+        "weight": 0.0797
       },
       "Sade Sati, Dhaiya & Gochar": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.0859
+        "ucb_score": 66.48,
+        "weight": 0.0797
       },
       "Divisional Charts & Advanced Mechanics": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.0859
+        "ucb_score": 66.48,
+        "weight": 0.0797
       },
       "Practical Vedic Jyotish & Life Applications": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.0859
+        "ucb_score": 66.48,
+        "weight": 0.0797
       }
     },
     "hook_style": {
@@ -172,32 +172,32 @@
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1551
       },
       "myth_buster": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1551
       },
       "urgent_timing": {
         "pulls": 1,
-        "weighted_pulls": 1.0,
-        "weighted_sum": 95.0,
-        "mean_score": 68.0,
-        "ucb_score": 78.38,
-        "weight": 0.4585
+        "weighted_pulls": 0.94,
+        "weighted_sum": 89.3,
+        "mean_score": 67.34,
+        "ucb_score": 78.99,
+        "weight": 0.3479
       },
       "deep_secret": {
-        "pulls": 0,
-        "weighted_pulls": 0.0,
-        "weighted_sum": 0.0,
-        "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "pulls": 1,
+        "weighted_pulls": 1.0,
+        "weighted_sum": 92.73,
+        "mean_score": 67.09,
+        "ucb_score": 78.75,
+        "weight": 0.3419
       }
     },
     "visual_preset": {
@@ -206,32 +206,32 @@
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       },
       "high_contrast_gold": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       },
       "fast_kinetic": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       },
       "meditative_deep": {
-        "pulls": 1,
-        "weighted_pulls": 1.0,
-        "weighted_sum": 95.0,
-        "mean_score": 68.0,
-        "ucb_score": 78.38,
-        "weight": 0.4585
+        "pulls": 2,
+        "weighted_pulls": 1.94,
+        "weighted_sum": 182.03,
+        "mean_score": 74.72,
+        "ucb_score": 84.23,
+        "weight": 0.5251
       }
     },
     "caption_style": {
@@ -240,32 +240,32 @@
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       },
       "question_led": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       },
       "save_checklist": {
-        "pulls": 1,
-        "weighted_pulls": 1.0,
-        "weighted_sum": 95.0,
-        "mean_score": 68.0,
-        "ucb_score": 78.38,
-        "weight": 0.4585
+        "pulls": 2,
+        "weighted_pulls": 1.94,
+        "weighted_sum": 182.03,
+        "mean_score": 74.72,
+        "ucb_score": 84.23,
+        "weight": 0.5251
       },
       "deep_breakdown": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       }
     },
     "cta_variant": {
@@ -274,362 +274,362 @@
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       },
       "save_and_check": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       },
       "share_family": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       },
       "dasha_focus": {
-        "pulls": 1,
-        "weighted_pulls": 1.0,
-        "weighted_sum": 95.0,
-        "mean_score": 68.0,
-        "ucb_score": 78.38,
-        "weight": 0.4585
+        "pulls": 2,
+        "weighted_pulls": 1.94,
+        "weighted_sum": 182.03,
+        "mean_score": 74.72,
+        "ucb_score": 84.23,
+        "weight": 0.5251
       }
     },
     "hashtag_set": {
       "vedic_core": {
-        "pulls": 1,
-        "weighted_pulls": 1.0,
-        "weighted_sum": 95.0,
-        "mean_score": 68.0,
-        "ucb_score": 78.38,
-        "weight": 0.4585
+        "pulls": 2,
+        "weighted_pulls": 1.94,
+        "weighted_sum": 182.03,
+        "mean_score": 74.72,
+        "ucb_score": 84.23,
+        "weight": 0.5251
       },
       "kundli_discovery": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       },
       "planetary_depth": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       },
       "spiritual_growth": {
         "pulls": 0,
         "weighted_pulls": 0.0,
         "weighted_sum": 0.0,
         "mean_score": 50.0,
-        "ucb_score": 64.67,
-        "weight": 0.1805
+        "ucb_score": 66.48,
+        "weight": 0.1583
       }
     }
   },
   "upcoming_arms": {
-    "12": {
-      "hook_style": "deep_secret",
-      "visual_preset": "meditative_deep",
-      "caption_style": "save_checklist",
-      "cta_variant": "dasha_focus",
-      "hashtag_set": "vedic_core",
-      "explore_slot": false
-    },
     "13": {
       "hook_style": "direct_curiosity",
-      "visual_preset": "high_contrast_gold",
+      "visual_preset": "meditative_deep",
       "caption_style": "save_checklist",
-      "cta_variant": "dasha_focus",
-      "hashtag_set": "vedic_core",
+      "cta_variant": "free_kundli",
+      "hashtag_set": "spiritual_growth",
       "explore_slot": false
     },
     "14": {
       "hook_style": "urgent_timing",
-      "visual_preset": "high_contrast_gold",
+      "visual_preset": "cosmic_classic",
       "caption_style": "save_checklist",
-      "cta_variant": "save_and_check",
-      "hashtag_set": "planetary_depth",
+      "cta_variant": "share_family",
+      "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "15": {
       "hook_style": "direct_curiosity",
-      "visual_preset": "high_contrast_gold",
+      "visual_preset": "cosmic_classic",
       "caption_style": "deep_breakdown",
       "cta_variant": "free_kundli",
       "hashtag_set": "spiritual_growth",
       "explore_slot": true
     },
     "16": {
-      "hook_style": "urgent_timing",
-      "visual_preset": "cosmic_classic",
-      "caption_style": "story_bullets",
-      "cta_variant": "dasha_focus",
-      "hashtag_set": "planetary_depth",
+      "hook_style": "direct_curiosity",
+      "visual_preset": "meditative_deep",
+      "caption_style": "question_led",
+      "cta_variant": "free_kundli",
+      "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "17": {
-      "hook_style": "direct_curiosity",
-      "visual_preset": "meditative_deep",
+      "hook_style": "deep_secret",
+      "visual_preset": "fast_kinetic",
       "caption_style": "save_checklist",
-      "cta_variant": "dasha_focus",
-      "hashtag_set": "kundli_discovery",
+      "cta_variant": "share_family",
+      "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "18": {
       "hook_style": "myth_buster",
-      "visual_preset": "fast_kinetic",
+      "visual_preset": "cosmic_classic",
       "caption_style": "save_checklist",
       "cta_variant": "dasha_focus",
       "hashtag_set": "spiritual_growth",
       "explore_slot": false
     },
     "19": {
-      "hook_style": "direct_curiosity",
-      "visual_preset": "fast_kinetic",
-      "caption_style": "deep_breakdown",
+      "hook_style": "deep_secret",
+      "visual_preset": "meditative_deep",
+      "caption_style": "story_bullets",
       "cta_variant": "dasha_focus",
       "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "20": {
-      "hook_style": "direct_curiosity",
-      "visual_preset": "cosmic_classic",
-      "caption_style": "question_led",
-      "cta_variant": "free_kundli",
-      "hashtag_set": "spiritual_growth",
+      "hook_style": "myth_buster",
+      "visual_preset": "fast_kinetic",
+      "caption_style": "story_bullets",
+      "cta_variant": "share_family",
+      "hashtag_set": "planetary_depth",
       "explore_slot": true
     },
     "21": {
-      "hook_style": "urgent_timing",
-      "visual_preset": "meditative_deep",
-      "caption_style": "save_checklist",
+      "hook_style": "direct_curiosity",
+      "visual_preset": "fast_kinetic",
+      "caption_style": "story_bullets",
       "cta_variant": "dasha_focus",
-      "hashtag_set": "kundli_discovery",
+      "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "22": {
       "hook_style": "deep_secret",
       "visual_preset": "meditative_deep",
-      "caption_style": "deep_breakdown",
+      "caption_style": "save_checklist",
       "cta_variant": "free_kundli",
       "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "23": {
-      "hook_style": "urgent_timing",
-      "visual_preset": "meditative_deep",
-      "caption_style": "story_bullets",
-      "cta_variant": "dasha_focus",
-      "hashtag_set": "planetary_depth",
-      "explore_slot": false
-    },
-    "24": {
-      "hook_style": "urgent_timing",
-      "visual_preset": "high_contrast_gold",
-      "caption_style": "save_checklist",
-      "cta_variant": "dasha_focus",
-      "hashtag_set": "spiritual_growth",
-      "explore_slot": false
-    },
-    "25": {
-      "hook_style": "direct_curiosity",
-      "visual_preset": "cosmic_classic",
-      "caption_style": "question_led",
-      "cta_variant": "free_kundli",
-      "hashtag_set": "planetary_depth",
-      "explore_slot": true
-    },
-    "26": {
-      "hook_style": "myth_buster",
-      "visual_preset": "meditative_deep",
-      "caption_style": "question_led",
-      "cta_variant": "save_and_check",
-      "hashtag_set": "vedic_core",
-      "explore_slot": false
-    },
-    "27": {
       "hook_style": "deep_secret",
-      "visual_preset": "cosmic_classic",
-      "caption_style": "save_checklist",
-      "cta_variant": "save_and_check",
-      "hashtag_set": "vedic_core",
-      "explore_slot": false
-    },
-    "28": {
-      "hook_style": "urgent_timing",
-      "visual_preset": "meditative_deep",
-      "caption_style": "story_bullets",
+      "visual_preset": "high_contrast_gold",
+      "caption_style": "question_led",
       "cta_variant": "dasha_focus",
       "hashtag_set": "kundli_discovery",
       "explore_slot": false
     },
-    "29": {
+    "24": {
       "hook_style": "myth_buster",
+      "visual_preset": "meditative_deep",
+      "caption_style": "save_checklist",
+      "cta_variant": "dasha_focus",
+      "hashtag_set": "vedic_core",
+      "explore_slot": false
+    },
+    "25": {
+      "hook_style": "direct_curiosity",
+      "visual_preset": "high_contrast_gold",
+      "caption_style": "question_led",
+      "cta_variant": "share_family",
+      "hashtag_set": "planetary_depth",
+      "explore_slot": true
+    },
+    "26": {
+      "hook_style": "direct_curiosity",
       "visual_preset": "fast_kinetic",
       "caption_style": "save_checklist",
+      "cta_variant": "share_family",
+      "hashtag_set": "vedic_core",
+      "explore_slot": false
+    },
+    "27": {
+      "hook_style": "urgent_timing",
+      "visual_preset": "high_contrast_gold",
+      "caption_style": "save_checklist",
+      "cta_variant": "dasha_focus",
+      "hashtag_set": "vedic_core",
+      "explore_slot": false
+    },
+    "28": {
+      "hook_style": "deep_secret",
+      "visual_preset": "meditative_deep",
+      "caption_style": "save_checklist",
+      "cta_variant": "dasha_focus",
+      "hashtag_set": "planetary_depth",
+      "explore_slot": false
+    },
+    "29": {
+      "hook_style": "urgent_timing",
+      "visual_preset": "cosmic_classic",
+      "caption_style": "question_led",
       "cta_variant": "dasha_focus",
       "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "30": {
-      "hook_style": "direct_curiosity",
+      "hook_style": "myth_buster",
       "visual_preset": "high_contrast_gold",
       "caption_style": "question_led",
-      "cta_variant": "share_family",
-      "hashtag_set": "spiritual_growth",
+      "cta_variant": "free_kundli",
+      "hashtag_set": "planetary_depth",
       "explore_slot": true
     },
     "31": {
-      "hook_style": "urgent_timing",
-      "visual_preset": "cosmic_classic",
+      "hook_style": "myth_buster",
+      "visual_preset": "meditative_deep",
       "caption_style": "save_checklist",
       "cta_variant": "dasha_focus",
-      "hashtag_set": "spiritual_growth",
+      "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "32": {
-      "hook_style": "myth_buster",
-      "visual_preset": "cosmic_classic",
-      "caption_style": "deep_breakdown",
-      "cta_variant": "dasha_focus",
-      "hashtag_set": "kundli_discovery",
+      "hook_style": "deep_secret",
+      "visual_preset": "meditative_deep",
+      "caption_style": "save_checklist",
+      "cta_variant": "share_family",
+      "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "33": {
-      "hook_style": "myth_buster",
-      "visual_preset": "high_contrast_gold",
-      "caption_style": "question_led",
-      "cta_variant": "share_family",
-      "hashtag_set": "spiritual_growth",
+      "hook_style": "deep_secret",
+      "visual_preset": "meditative_deep",
+      "caption_style": "deep_breakdown",
+      "cta_variant": "save_and_check",
+      "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "34": {
-      "hook_style": "myth_buster",
+      "hook_style": "urgent_timing",
       "visual_preset": "meditative_deep",
-      "caption_style": "question_led",
-      "cta_variant": "save_and_check",
-      "hashtag_set": "spiritual_growth",
+      "caption_style": "save_checklist",
+      "cta_variant": "share_family",
+      "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "35": {
       "hook_style": "myth_buster",
       "visual_preset": "cosmic_classic",
-      "caption_style": "question_led",
+      "caption_style": "story_bullets",
       "cta_variant": "share_family",
-      "hashtag_set": "spiritual_growth",
+      "hashtag_set": "planetary_depth",
       "explore_slot": true
     },
     "36": {
-      "hook_style": "urgent_timing",
-      "visual_preset": "meditative_deep",
-      "caption_style": "save_checklist",
-      "cta_variant": "share_family",
-      "hashtag_set": "planetary_depth",
+      "hook_style": "deep_secret",
+      "visual_preset": "cosmic_classic",
+      "caption_style": "deep_breakdown",
+      "cta_variant": "dasha_focus",
+      "hashtag_set": "spiritual_growth",
       "explore_slot": false
     },
     "37": {
-      "hook_style": "urgent_timing",
-      "visual_preset": "cosmic_classic",
-      "caption_style": "deep_breakdown",
-      "cta_variant": "free_kundli",
+      "hook_style": "deep_secret",
+      "visual_preset": "high_contrast_gold",
+      "caption_style": "save_checklist",
+      "cta_variant": "save_and_check",
       "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "38": {
       "hook_style": "urgent_timing",
-      "visual_preset": "meditative_deep",
-      "caption_style": "save_checklist",
-      "cta_variant": "free_kundli",
-      "hashtag_set": "vedic_core",
+      "visual_preset": "cosmic_classic",
+      "caption_style": "story_bullets",
+      "cta_variant": "save_and_check",
+      "hashtag_set": "kundli_discovery",
       "explore_slot": false
     },
     "39": {
       "hook_style": "deep_secret",
-      "visual_preset": "meditative_deep",
-      "caption_style": "save_checklist",
-      "cta_variant": "dasha_focus",
+      "visual_preset": "high_contrast_gold",
+      "caption_style": "question_led",
+      "cta_variant": "share_family",
       "hashtag_set": "vedic_core",
       "explore_slot": false
     },
     "40": {
       "hook_style": "direct_curiosity",
       "visual_preset": "high_contrast_gold",
-      "caption_style": "question_led",
+      "caption_style": "story_bullets",
       "cta_variant": "share_family",
-      "hashtag_set": "kundli_discovery",
+      "hashtag_set": "spiritual_growth",
       "explore_slot": true
     },
     "41": {
       "hook_style": "deep_secret",
-      "visual_preset": "meditative_deep",
-      "caption_style": "question_led",
-      "cta_variant": "share_family",
-      "hashtag_set": "kundli_discovery",
+      "visual_preset": "cosmic_classic",
+      "caption_style": "story_bullets",
+      "cta_variant": "free_kundli",
+      "hashtag_set": "spiritual_growth",
+      "explore_slot": false
+    },
+    "42": {
+      "hook_style": "myth_buster",
+      "visual_preset": "cosmic_classic",
+      "caption_style": "save_checklist",
+      "cta_variant": "save_and_check",
+      "hashtag_set": "planetary_depth",
       "explore_slot": false
     }
   },
   "posted_episode_ids": [
-    11
+    11,
+    12
   ],
   "schedule_order": {
-    "12": 12,
-    "13": 23,
-    "14": 32,
-    "15": 140,
-    "16": 167,
-    "17": 179,
-    "18": 219,
-    "19": 13,
-    "20": 254,
-    "21": 284,
-    "22": 319,
-    "23": 14,
-    "24": 24,
-    "25": 33,
-    "26": 141,
-    "27": 15,
-    "28": 168,
-    "29": 180,
-    "30": 220,
-    "31": 255,
-    "32": 285,
-    "33": 16,
-    "34": 320,
-    "35": 17,
-    "36": 25,
-    "37": 34,
-    "38": 142,
-    "39": 169,
-    "40": 18,
-    "41": 181,
-    "42": 221,
-    "43": 256,
-    "44": 286,
-    "45": 321,
-    "46": 26,
-    "47": 19,
-    "48": 20,
-    "49": 35,
-    "50": 143,
-    "51": 170,
-    "52": 182,
-    "53": 222,
-    "54": 21,
-    "55": 257,
-    "56": 287,
-    "57": 322,
-    "58": 22,
+    "13": 13,
+    "14": 23,
+    "15": 32,
+    "16": 140,
+    "17": 167,
+    "18": 14,
+    "19": 179,
+    "20": 219,
+    "21": 254,
+    "22": 284,
+    "23": 15,
+    "24": 319,
+    "25": 16,
+    "26": 24,
+    "27": 33,
+    "28": 17,
+    "29": 141,
+    "30": 168,
+    "31": 180,
+    "32": 220,
+    "33": 18,
+    "34": 255,
+    "35": 285,
+    "36": 320,
+    "37": 25,
+    "38": 19,
+    "39": 20,
+    "40": 34,
+    "41": 142,
+    "42": 169,
+    "43": 21,
+    "44": 181,
+    "45": 221,
+    "46": 256,
+    "47": 286,
+    "48": 22,
+    "49": 321,
+    "50": 26,
+    "51": 35,
+    "52": 143,
+    "53": 170,
+    "54": 182,
+    "55": 222,
+    "56": 257,
+    "57": 287,
+    "58": 322,
     "59": 27,
     "60": 36,
     "61": 144,
@@ -940,6 +940,62 @@
   },
   "scored_reels": [
     {
+      "media_id": "18130313017927770",
+      "file": "deepdive/deepdive-day-006.json",
+      "day": 6,
+      "episode_id": 6,
+      "series": "deepdive_hi",
+      "source": "deepdive",
+      "cluster": "Other",
+      "module": "loshu",
+      "title_hi": "लो शू ग्रिड कैसे बनाएँ",
+      "permalink": "https://www.instagram.com/reel/DhkuC4ANbOi/",
+      "posted_at_utc": "2026-12-30T13:06:55Z",
+      "age_days": 0.5,
+      "views": 0,
+      "reach": 0,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "avg_watch_s": 0.0,
+      "has_data": true,
+      "raw_score": 12.6255,
+      "arms": {},
+      "score": 75.5
+    },
+    {
+      "media_id": "17975080470198204",
+      "file": "hindi-365-day-012.json",
+      "day": 12,
+      "episode_id": 12,
+      "series": "daily_hi",
+      "source": "render_hi",
+      "cluster": "12 Bhavas (Houses)",
+      "module": "12 Bhavas (Houses)",
+      "title_hi": "द्वितीय भाव: धन और वाणी",
+      "permalink": "https://www.instagram.com/reel/Dhi_WDHBmif/",
+      "posted_at_utc": "2026-12-29T20:59:17Z",
+      "age_days": 0.95,
+      "views": 0,
+      "reach": 0,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "avg_watch_s": 0.0,
+      "has_data": true,
+      "raw_score": 15.6275,
+      "arms": {
+        "hook_style": "deep_secret",
+        "visual_preset": "meditative_deep",
+        "caption_style": "save_checklist",
+        "cta_variant": "dasha_focus",
+        "hashtag_set": "vedic_core"
+      },
+      "score": 92.73
+    },
+    {
       "media_id": "18151055938606080",
       "file": "deepdive/deepdive-day-005.json",
       "day": 5,
@@ -951,7 +1007,7 @@
       "title_hi": "तीसरे भाव में सूर्य",
       "permalink": "https://www.instagram.com/reel/DhiOoJUhYqJ/",
       "posted_at_utc": "2026-12-29T13:54:02Z",
-      "age_days": 0.5,
+      "age_days": 1.25,
       "views": 0,
       "reach": 0,
       "likes": 2,
@@ -960,9 +1016,9 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 19.1544,
+      "raw_score": 14.2645,
       "arms": {},
-      "score": 90.2
+      "score": 84.91
     },
     {
       "media_id": "18001707356844421",
@@ -976,7 +1032,7 @@
       "title_hi": "प्रथम भाव: जीवन की नींव",
       "permalink": "https://www.instagram.com/reel/DhgsGzJBLPE/",
       "posted_at_utc": "2026-12-28T23:32:45Z",
-      "age_days": 0.86,
+      "age_days": 1.85,
       "views": 0,
       "reach": 0,
       "likes": 3,
@@ -985,7 +1041,7 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 20.2543,
+      "raw_score": 16.0234,
       "arms": {
         "hook_style": "urgent_timing",
         "visual_preset": "meditative_deep",
@@ -1007,7 +1063,7 @@
       "title_hi": "Sun in the 3rd House",
       "permalink": "https://www.instagram.com/reel/DhgWbFPhVcG/",
       "posted_at_utc": "2026-12-28T20:23:44Z",
-      "age_days": 1.0,
+      "age_days": 1.98,
       "views": 0,
       "reach": 0,
       "likes": 1,
@@ -1016,9 +1072,9 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 9.7187,
+      "raw_score": 7.323,
       "arms": {},
-      "score": 49.03
+      "score": 45.07
     },
     {
       "media_id": "17922308448493857",
@@ -1032,7 +1088,7 @@
       "title_hi": "अश्विनी नक्षत्र",
       "permalink": "https://www.instagram.com/reel/DhfvwI6KyS0/",
       "posted_at_utc": "2026-12-28T14:45:45Z",
-      "age_days": 1.23,
+      "age_days": 2.21,
       "views": 0,
       "reach": 0,
       "likes": 0,
@@ -1057,7 +1113,7 @@
       "title_hi": "नए साल की वैदिक तैयारी",
       "permalink": "https://www.instagram.com/reel/DhdlHVhAhhu/",
       "posted_at_utc": "2026-12-27T18:33:29Z",
-      "age_days": 2.07,
+      "age_days": 3.05,
       "views": 0,
       "reach": 0,
       "likes": 0,
@@ -1082,7 +1138,7 @@
       "title_hi": "Sun in the 2nd House",
       "permalink": "https://www.instagram.com/reel/DhdXqE6gAHK/",
       "posted_at_utc": "2026-12-27T16:36:18Z",
-      "age_days": 2.15,
+      "age_days": 3.14,
       "views": 0,
       "reach": 0,
       "likes": 1,
@@ -1091,9 +1147,9 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 7.0591,
+      "raw_score": 5.9843,
       "arms": {},
-      "score": 37.43
+      "score": 37.38
     },
     {
       "media_id": "18403577101201000",
@@ -1107,7 +1163,7 @@
       "title_hi": "Sun in the 1st House",
       "permalink": "https://www.instagram.com/reel/DhauIR6htOo/",
       "posted_at_utc": "2026-12-26T15:55:37Z",
-      "age_days": 3.18,
+      "age_days": 4.16,
       "views": 0,
       "reach": 0,
       "likes": 0,
@@ -1132,7 +1188,7 @@
       "title_hi": "एक तारीख़ को जन्मे लोग",
       "permalink": "https://www.instagram.com/reel/DhaSf8oBkZA/",
       "posted_at_utc": "2026-12-26T11:53:32Z",
-      "age_days": 3.35,
+      "age_days": 4.33,
       "views": 0,
       "reach": 0,
       "likes": 0,
@@ -1157,7 +1213,7 @@
       "title_hi": "विवाह और रिश्तों का योग",
       "permalink": "https://www.instagram.com/reel/DhYhdyMh5R1/",
       "posted_at_utc": "2026-12-25T19:25:43Z",
-      "age_days": 4.04,
+      "age_days": 5.02,
       "views": 0,
       "reach": 0,
       "likes": 0,
@@ -1182,7 +1238,7 @@
       "title_hi": "पहले भाव में सूर्य",
       "permalink": "https://www.instagram.com/reel/DhXyJn_pUHQ/",
       "posted_at_utc": "2026-12-25T12:33:16Z",
-      "age_days": 4.32,
+      "age_days": 5.3,
       "views": 0,
       "reach": 0,
       "likes": 1,
@@ -1191,9 +1247,9 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 5.173,
+      "raw_score": 4.7049,
       "arms": {},
-      "score": 29.2
+      "score": 30.04
     },
     {
       "media_id": "18140818159664405",
@@ -1207,7 +1263,7 @@
       "title_hi": "महादशा और अंतर्दशा का रहस्य",
       "permalink": "https://www.instagram.com/reel/DhV-HnYzgut/",
       "posted_at_utc": "2026-12-24T19:38:08Z",
-      "age_days": 5.03,
+      "age_days": 6.01,
       "views": 0,
       "reach": 0,
       "likes": 0,
@@ -1232,7 +1288,7 @@
       "title_hi": "बिना कुंडली रत्न पहनने का खतरा",
       "permalink": "https://www.instagram.com/reel/DhTZmA-Tn_H/",
       "posted_at_utc": "2026-12-23T19:40:32Z",
-      "age_days": 6.03,
+      "age_days": 7.01,
       "views": 0,
       "reach": 0,
       "likes": 0,
@@ -1257,7 +1313,7 @@
       "title_hi": "दैनिक राशिफल क्यों गलत होता है",
       "permalink": "https://www.instagram.com/reel/DhQ28f6gpsS/",
       "posted_at_utc": "2026-12-22T19:59:13Z",
-      "age_days": 7.01,
+      "age_days": 7.99,
       "views": 0,
       "reach": 0,
       "likes": 3,
@@ -1266,9 +1322,9 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 9.8966,
+      "raw_score": 9.3944,
       "arms": {},
-      "score": 49.81
+      "score": 56.96
     },
     {
       "media_id": "18172073770489203",
@@ -1282,7 +1338,7 @@
       "title_hi": "मांगलिक दोष का सच",
       "permalink": "https://www.instagram.com/reel/DhOekT1TY_G/",
       "posted_at_utc": "2026-12-21T21:48:10Z",
-      "age_days": 7.94,
+      "age_days": 8.92,
       "views": 0,
       "reach": 0,
       "likes": 0,
@@ -1307,7 +1363,7 @@
       "title_hi": "अंक ग्यारह और दो हज़ार सत्ताईस",
       "permalink": "https://www.instagram.com/reel/DhLfIxtMIVO/",
       "posted_at_utc": "2026-12-20T17:55:08Z",
-      "age_days": 9.1,
+      "age_days": 10.08,
       "views": 0,
       "reach": 0,
       "likes": 3,
@@ -1316,9 +1372,9 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 8.9162,
+      "raw_score": 8.5501,
       "arms": {},
-      "score": 45.53
+      "score": 52.11
     },
     {
       "media_id": "18108096275422528",
@@ -1332,7 +1388,7 @@
       "title_hi": "शनि गोचर दो हज़ार सत्ताईस",
       "permalink": "https://www.instagram.com/reel/DhI5Xv4B4ex/",
       "posted_at_utc": "2026-12-19T17:46:52Z",
-      "age_days": 10.11,
+      "age_days": 11.09,
       "views": 0,
       "reach": 0,
       "likes": 4,
@@ -1341,9 +1397,9 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 10.5257,
+      "raw_score": 10.1529,
       "arms": {},
-      "score": 52.55
+      "score": 61.31
     },
     {
       "media_id": "18224009152349446",
@@ -1357,7 +1413,7 @@
       "title_hi": "Aries rising? These are your most helpful planets.",
       "permalink": "https://www.instagram.com/reel/DhD2OjdhbR1/",
       "posted_at_utc": "2026-12-17T18:42:53Z",
-      "age_days": 12.07,
+      "age_days": 13.05,
       "views": 0,
       "reach": 0,
       "likes": 0,
@@ -1382,7 +1438,7 @@
       "title_hi": "Aries rising? This matters more than your Sun sign.",
       "permalink": "https://www.instagram.com/reel/DhBnhxzNKkc/",
       "posted_at_utc": "2026-12-16T21:55:57Z",
-      "age_days": 12.93,
+      "age_days": 13.91,
       "views": 0,
       "reach": 0,
       "likes": 1,
@@ -1391,7 +1447,7 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 3.0642,
+      "raw_score": 2.9552,
       "arms": {},
       "score": 20.0
     },
@@ -1407,7 +1463,7 @@
       "title_hi": "Born in Ashwini? Your life starts in Ketu Mahadasha.",
       "permalink": "https://www.instagram.com/reel/Dg__X2lOeED/",
       "posted_at_utc": "2026-12-16T06:45:56Z",
-      "age_days": 13.56,
+      "age_days": 14.55,
       "views": 0,
       "reach": 0,
       "likes": 2,
@@ -1416,9 +1472,9 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 5.457,
+      "raw_score": 5.2856,
       "arms": {},
-      "score": 30.44
+      "score": 33.37
     },
     {
       "media_id": "17998892910025578",
@@ -1432,7 +1488,7 @@
       "title_hi": "Born in Ashwini nakshatra? This is your birth star.",
       "permalink": "https://www.instagram.com/reel/Dg93tCQh2Gl/",
       "posted_at_utc": "2026-12-15T11:00:36Z",
-      "age_days": 14.39,
+      "age_days": 15.37,
       "views": 0,
       "reach": 0,
       "likes": 2,
@@ -1441,9 +1497,9 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 5.3122,
+      "raw_score": 5.1537,
       "arms": {},
-      "score": 29.81
+      "score": 32.62
     },
     {
       "media_id": "17979293922173009",
@@ -1457,7 +1513,7 @@
       "title_hi": "",
       "permalink": "https://www.instagram.com/reel/Dg4HEb4zCRX/",
       "posted_at_utc": "2026-12-13T05:19:26Z",
-      "age_days": 16.62,
+      "age_days": 17.61,
       "views": 0,
       "reach": 0,
       "likes": 2,
@@ -1466,9 +1522,9 @@
       "saved": 0,
       "avg_watch_s": 0.0,
       "has_data": true,
-      "raw_score": 4.9703,
+      "raw_score": 4.8397,
       "arms": {},
-      "score": 28.32
+      "score": 30.82
     }
   ]
 }
