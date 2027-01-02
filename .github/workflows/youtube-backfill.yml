@@ -1,0 +1,71 @@
+name: YouTube Shorts Backfill
+
+on:
+  schedule:
+    - cron: '17 2 * * *'   # 02:17 UTC = 07:47 IST = 10:17 SGT, every day
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Maximum number of Reels to upload, oldest first'
+        type: number
+        required: false
+        default: 3
+      dry_run:
+        description: 'true = preview only; false = upload to YouTube'
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: youtube-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - name: Check YouTube configuration
+        run: |
+          if [ -z "$YT_REFRESH_TOKEN" ]; then
+            echo "YT_REFRESH_TOKEN is not set; nothing to do."
+          fi
+
+      - uses: actions/checkout@v4
+        if: env.YT_REFRESH_TOKEN != ''
+        with:
+          ref: main
+
+      - name: Upload previously posted Reels to YouTube Shorts
+        if: env.YT_REFRESH_TOKEN != '' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_BASE: ${{ secrets.IG_API_BASE }}
+          LIMIT: ${{ inputs.limit }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          LIMIT="${LIMIT:-3}"
+          if ! [[ "$LIMIT" =~ ^[0-9]+$ ]]; then
+            echo "::error::limit must be a non-negative integer"
+            exit 1
+          fi
+          ARGS=(--backfill --limit "$LIMIT")
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            ARGS+=(--commit)
+          elif [ "$DRY_RUN" = "false" ]; then
+            ARGS+=(--commit)
+          else
+            ARGS+=(--dry-run)
+          fi
+          python3 scripts/youtube_upload.py "${ARGS[@]}"

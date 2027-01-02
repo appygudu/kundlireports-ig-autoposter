@@ -29,6 +29,8 @@ env:
 jobs:
   english-deepdive:
     runs-on: ubuntu-latest
+    env:
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -168,3 +170,22 @@ jobs:
           git config user.name "kundlireports-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add posted/english && git commit -m "Posted ${{ env.MARKER }}: ${{ steps.pub.outputs.permalink }}" && git pull --rebase -q && git push
+
+      - name: Upload to YouTube Shorts
+        if: ${{ !cancelled() && steps.mode.outputs.publish == 'true' && steps.pub.outcome == 'success' && env.YT_REFRESH_TOKEN != '' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          MARKER: ${{ steps.day.outputs.marker }}
+          SLUG: ${{ steps.day.outputs.slug }}
+        run: |
+          python3 scripts/youtube_upload.py \
+            --slug "$MARKER" \
+            --video "out/$SLUG/reel.mp4" \
+            --caption-file "out/$SLUG/caption.txt" \
+            --daily --commit
